@@ -51,7 +51,7 @@ ENV
 
 Two ways to get it on the phone:
 
-- **Cloud build, nothing to install:** `bunx eas-cli build --profile development --platform android` (needs a free Expo account), then install the APK from the link on the phone and run `bunx expo start --dev-client`.
+- **Cloud build, nothing to install:** `bunx eas-cli build:configure` once, then `bunx eas-cli build --profile development --platform android` (needs a free Expo account), then install the APK from the link on the phone and run `bunx expo start --dev-client`.
 - **Local build:** with Android Studio and the phone connected by USB, `bunx expo run:android`.
 
 Then long-press the home screen → Widgets → Done. → Done. water.
