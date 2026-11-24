@@ -1,25 +1,15 @@
 {
-  "name": "done",
+  "name": "done-monorepo",
   "private": true,
   "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
   "engines": {
     "bun": ">=1.4.0"
   },
   "scripts": {
-    "dev": "bun --watch src/server.ts",
-    "start": "bun src/server.ts",
-    "typecheck": "tsc --noEmit",
-    "icons": "bun scripts/icons.ts"
-  },
-  "dependencies": {
-    "elysia": "^1.4.32",
-    "playwright": "^1.65.0",
-    "web-push": "^4.0.0"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "@types/web-push": "^3.6.4",
-    "sharp": "^0.35.5",
-    "typescript": "^7.0.2"
+    "server": "bun --cwd apps/server dev",
+    "desktop": "bun --cwd apps/desktop dev",
+    "tokens": "bun --cwd packages/tokens build",
+    "typecheck": "bun run --filter '*' typecheck"
   }
 }

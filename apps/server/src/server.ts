@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import { cpus, freemem, loadavg, totalmem, uptime as systemUptime } from "node:os";
 import { basename, join, normalize } from "node:path";
+import { cors } from "@elysiajs/cors";
+import { LogHabitInput } from "@done/contracts";
 import { Elysia, t } from "elysia";
 import { engineAvailable, engines, runAgent } from "./agents.ts";
 import { browserState, startLoginSession, stopBrowser } from "./browser.ts";
@@ -8,6 +10,7 @@ import { checkClassroom, classroomLoginUrl } from "./classroom.ts";
 import { config } from "./config.ts";
 import { getJob, listJobs } from "./db.ts";
 import { recoverInterruptedJobs, startJob } from "./jobs.ts";
+import { logHabit, removeLog, safeTimeZone, today } from "./habits.ts";
 import { notify, saveSubscription, vapidPublicKey } from "./push.ts";
 
 recoverInterruptedJobs();
@@ -15,7 +18,19 @@ recoverInterruptedJobs();
 const publicDir = join(import.meta.dir, "../public");
 const startedAt = Date.now();
 
+function authorized(header: string | null) {
+  if (!config.token) return true;
+  return header === `Bearer ${config.token}`;
+}
+
 const app = new Elysia()
+  .use(cors({ origin: config.corsOrigins, allowedHeaders: ["content-type", "authorization", "x-time-zone"] }))
+  .onBeforeHandle(({ request, status }) => {
+    const path = new URL(request.url).pathname;
+    if (path.startsWith("/api/") && request.method !== "OPTIONS" && !authorized(request.headers.get("authorization"))) {
+      return status(401, "Missing or wrong access token");
+    }
+  })
   .get("/health", () => ({
     ok: true,
     startedAt,
@@ -32,6 +47,13 @@ const app = new Elysia()
     browser: browserState(),
     engines: Object.fromEntries(engines.map((engine) => [engine, engineAvailable(engine)])),
   }))
+  .get("/api/habits/today", ({ request }) => today(safeTimeZone(request.headers.get("x-time-zone"))))
+  .post("/api/habits/log", ({ body, request, status }) => {
+    const parsed = LogHabitInput.safeParse(body);
+    if (!parsed.success) return status(400, parsed.error.issues.map((issue) => issue.message).join("; "));
+    return logHabit(parsed.data, safeTimeZone(request.headers.get("x-time-zone")));
+  })
+  .delete("/api/habits/log/:id", ({ params, request }) => removeLog(params.id, safeTimeZone(request.headers.get("x-time-zone"))))
   .get("/api/jobs", () => listJobs())
   .get("/api/jobs/:id", ({ params, status }) => getJob(params.id) ?? status(404, "Not found"))
   .post("/api/classroom/check", () => ({ id: startJob("classroom", "check", checkClassroom) }))

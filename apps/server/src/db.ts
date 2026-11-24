@@ -15,6 +15,15 @@ db.exec(`
     created_at integer not null,
     finished_at integer
   );
+  create table if not exists habit_logs (
+    id text primary key,
+    habit text not null,
+    amount real not null,
+    source text not null,
+    day text not null,
+    at integer not null
+  );
+  create index if not exists habit_logs_day on habit_logs (day);
   create table if not exists push_subscriptions (
     endpoint text primary key,
     json text not null,

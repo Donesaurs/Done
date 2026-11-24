@@ -3,3 +3,10 @@
 .env.*
 !.env.example
 node_modules/
+
+dist/
+target/
+.expo/
+android/
+ios/
+*.tsbuildinfo

@@ -14,6 +14,11 @@ export const config = {
   port: Number(process.env.DONE_PORT ?? 4310),
   debugPort: Number(process.env.DONE_BROWSER_DEBUG_PORT ?? 9222),
   pushSubject: process.env.DONE_PUSH_SUBJECT ?? "mailto:done@localhost",
+  token: process.env.DONE_TOKEN ?? "",
+  corsOrigins: (process.env.DONE_CORS_ORIGINS ?? "tauri://localhost,http://tauri.localhost,http://localhost:1420")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   agentTimeoutMs: Number(process.env.DONE_AGENT_TIMEOUT_MS ?? 20 * 60 * 1000),
 };
 
