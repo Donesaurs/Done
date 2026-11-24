@@ -26,7 +26,7 @@ Provisional; chosen so work can start and replaceable later.
 | Contracts | Zod schemas shared by server and client |
 | Clients | Mac: React (Vite) in Tauri 2. Android: Expo (React Native) with a home-screen widget. Shared tokens, core logic, contracts and API client |
 | Design system | W3C design tokens, theme presets plus custom accent, mascot packs |
-| AI engine | Hermes Agent behind a single interface, on ChatGPT Pro; dots as an experiment |
+| AI engine | An AI gateway with task specs: direct Anthropic or OpenAI API calls for pipeline steps and chat, Hermes Agent for open-ended agent runs, Codex CLI for code drafts; dots as an experiment. See `architecture.md` and `ai-system.md` |
 | Browser automation | Playwright with a persistent Chromium profile |
 
 ## Core and plugins
@@ -44,7 +44,7 @@ Integration specifics (repositories, boards, project keys, calendar links) are c
 
 ## Agents
 
-- An agent gateway with swappable engines. Codex CLI (`codex exec`, subscription login) is the default; Claude is a second adapter. The engine is chosen per job.
+- An AI gateway with swappable engines, chosen per task spec: the LLM API for pipeline steps and chat (structured output, exact cost per call), Hermes for open-ended agent work, Codex CLI (`codex exec`, subscription login) for code drafts.
 - Agents run in the background from a job queue and can be started from the phone.
 - A task can have several agent runs, each with its own output (documents, summaries, plans).
 - Agents start only when there is work to do, never on every poll, to respect subscription limits.
@@ -66,7 +66,7 @@ Integration specifics (repositories, boards, project keys, calendar links) are c
 
 ## Notifications
 
-- Native notifications (Mac through Tauri, Android through Expo push) for new school items, mentions, deadlines, finished agent runs and re-login requests.
+- Native notifications for new school items, mentions, deadlines, finished agent runs and re-login requests: the Mac app shows them from a Server-Sent Events stream; Android gets Expo push (FCM) with payloads that carry no content.
 - Debounced: repeated failures are reported once, and recovery is reported once.
 
 ## Build order
