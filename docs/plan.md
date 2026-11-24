@@ -64,9 +64,10 @@ If the model drives the browser every time, it improvises clicks on a page it ha
 ## Architecture
 
 ```
-Android app (Expo) ─┐                          ┌─ Hermes Agent (pinned) ── ChatGPT Pro
-Mac (web build,     ├── Tailscale HTTPS ── Done server ──┤        (HTTP only, localhost)
- later menu bar)  ──┘                     │  Bun + Elysia     └─ Codex CLI (code drafts in worktrees)
+Mac app (Tauri 2) ──┐                          ┌─ Hermes Agent (pinned) ── ChatGPT Pro
+Android (Capacitor ─┼── Tailscale HTTPS ── Done server ──┤        (HTTP only, localhost)
+ + native widget)   │                     │  Bun + Elysia     └─ Codex CLI (code drafts in worktrees)
+Browser ────────────┘                     │
                                           │  SQLite (+ backups)
                                           ├─ Scheduler: briefings, nudges, polls
                                           ├─ Workers: Classroom (Playwright profile), GitHub, Jira, GitLab, Google Calendar, Gmail, Drive
@@ -80,11 +81,25 @@ Mac (web build,     ├── Tailscale HTTPS ── Done server ──┤      
 - **One `Brain` interface** with adapters: Hermes, Codex exec, and an experimental dot adapter.
 - **SQLite** instead of Postgres: one user, less memory, one file to back up nightly.
 
+## Clients
+
+The Mac is where most of the day happens, so the desktop gets the best experience and the phone shares the same UI.
+
+- **One React web app** (Vite, TypeScript) is the only UI codebase. Layouts adapt: a wide multi-pane Today on the Mac, a single column on the phone.
+- **Mac: Tauri 2.** Menu bar popover, global hotkey for quick capture, native notifications, launch at login, changeable dock icon.
+- **Android: Capacitor.** The same app in a native shell, with push, speech recognition and haptics through plugins. The home-screen widget is a small native Android (Kotlin, Glance) component that calls the Done server directly.
+- **Browser** works too, for any other machine on the tailnet.
+- **Voice:** on-device recognition on Android; on the Mac, the native speech API through a Tauri plugin, with Groq Whisper through the server as fallback.
+
+A proof of concept comes first: the shell on both platforms, the menu bar and hotkey on the Mac, the widget logging water on Android, all talking to the spike server.
+
 ## Design system
 
 A strict system shared by code and UX, decided before the first screen. See `design-system.md` and `design/tokens/`.
 
-- Tokens in the W3C format, built into the app theme and CSS variables. Code can only use tokens: lint rules reject raw colors, sizes and spacing.
+- Tokens in the W3C format, built into CSS variables. Code can only use tokens: lint rules reject raw colors, sizes and spacing.
+- Themes: preset packs (Forest is the default) in dark and light, plus any accent color the user picks; the palette is generated from it and contrast-checked.
+- Mascots: packs with art for each state, a mascot per area (study, work, habits), and an in-app dino customizer. Community packs live in the repository and are validated automatically.
 - A small component set, each with states (default, pressed, disabled, loading, empty, error) shown in a catalog page.
 - UX rules that every screen follows: one-tap logging, cards over paragraphs, one primary action per screen, undo over confirm, motion that explains.
 - The dino reacts to real events and celebrates finished work.
@@ -95,13 +110,13 @@ Each phase ends with a check that decides whether to continue.
 
 | Phase | Goal | Done when |
 | --- | --- | --- |
-| 0. Prove the ground (this week) | VM with Hermes signed in to Pro; spike server talking to it; Classroom sign-in on the VM; one-day dot test. | Hermes answers through its API on the VM; a Classroom check lists your classes; we know whether a dot can call a write tool. |
-| 1. Foundation | Monorepo, tokens, core components, catalog page, lint rules, data model, single-user login, backups. | The catalog renders on Android and web; a raw color in code fails the check. |
-| 2. Daily loop | Today screen, habits (water, sleep, meals, exercise) with streaks and charts, tasks, morning briefing, evening wrap-up, Android widget for one-tap logging, push. | You open Done every day for 14 days. |
+| 0. Prove the ground (this week) | VM with Hermes signed in to Pro; spike server talking to it; Classroom sign-in on the VM; one-day dot test; client proof of concept (Tauri on the Mac, Capacitor and a widget on Android). | Hermes answers through its API on the VM; a Classroom check lists your classes; we know whether a dot can call a write tool; the hotkey and the widget both log water on the server. |
+| 1. Foundation | Monorepo, tokens, theme engine, core components, catalog page, lint rules, data model, single-user login, backups. | The catalog renders on the Mac and Android in every theme; a raw color in code fails the check. |
+| 2. Daily loop | Today screen (wide on the Mac, single column on the phone), habits with streaks and charts, tasks, morning briefing, evening wrap-up, menu bar and hotkey capture, Android widget, notifications. | You open Done every day for 14 days. |
 | 3. Planning | Google Calendar (personal writable, others read-only), chat with cards, find free time, auto-reschedule proposals, voice input. | "Study for Thursday" ends with real events on your calendar. |
 | 4. College | Classroom pipeline, study guides, flashcards with spaced repetition, study schedule, exam countdown. | A real exam gets a guide you rate good, on time. |
 | 5. Work | GitHub, Jira, GitLab inbox; prep summaries; PR pre-reviews; code drafts in local branches; draft replies. | Your review queue and cards appear in the morning briefing with a summary each. |
-| 6. The rest | Gym log, routines, notes, weekly review, Gmail, Drive, Mac menu bar and hotkey, mascot polish. | Picked by what you miss most after phase 5. |
+| 6. The rest | Gym log, routines, notes, weekly review, Gmail, Drive, mascot packs, dino customizer, per-area mascots, theme presets. | Picked by what you miss most after phase 5. |
 
 ## Costs
 

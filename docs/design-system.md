@@ -82,6 +82,33 @@ Numbers use tabular figures.
 
 Easings: `standard` for most things, `enter` and `exit` for appearing and leaving, `bounce` only for the mascot and celebrations.
 
+## Themes
+
+Every theme is a set of values for the same roles, so components never change when the theme does.
+
+- **Presets:** Forest (default, the brand green), Ocean, Dusk, Ember and Graphite, each with a dark and a light version.
+- **Custom accent:** the user picks one color. The theme engine builds the full palette from its hue in OKLCH (canvas, surfaces, borders, accent, accent text) for both modes, then checks every text role against its background. A palette that fails AA is adjusted before it is offered.
+- **Fixed across themes:** habit colors (water is always blue) and `accent.celebrate` (gold), tuned per mode for contrast.
+- **Format:** a theme is a small JSON file in the W3C tokens format that only sets theme roles. Built-in and community themes use the same format.
+
+## Mascot packs
+
+The mascot is replaceable. A pack is a folder:
+
+```
+packs/mascots/<id>/
+  mascot.json
+  idle.webp   cheer.webp   celebrate.webp   sleepy.webp   curious.webp   nudge.webp
+  icon.png
+```
+
+- `mascot.json` holds the name, author, license, and the file for each state. Each state can be a still image, an animated WebP or a Lottie file.
+- Missing states fall back: `celebrate` to `cheer`, everything else to `idle`.
+- The app icon can follow the active mascot (alternate icons on Android, the dock icon on the Mac).
+- **Per area:** the user can assign a different mascot to study, work and habits; the Today screen uses the default one.
+- **Dino customizer:** the built-in dino is drawn in layers (body, belly, spikes, eyes, accessories), so the user can recolor it and add accessories without drawing.
+- **Community packs** are added to the repository by pull request. An automatic check validates the manifest, file types and sizes, image dimensions, and that a license is declared. Packs use their own license (Creative Commons is typical); the Done dino stays with the project.
+
 ## Components (first set)
 
 Each component ships with these states: default, pressed, focused, disabled, loading, empty, error.
@@ -102,12 +129,12 @@ Each component ships with these states: default, pressed, focused, disabled, loa
 | Sheet | Bottom sheet for details and forms |
 | Toast | Undo and short confirmations |
 | Composer | Text field with voice button for chat and quick capture |
-| Mascot | Rive state machine, see below |
+| Mascot | Renders the active pack for the current area, see Mascot packs |
 | Empty state | Mascot pose, one line, one action |
 
 ## Mascot
 
-One Rive file with a state machine. Inputs come from real events.
+States are driven by real events and rendered from the active mascot pack.
 
 | State | When |
 | --- | --- |

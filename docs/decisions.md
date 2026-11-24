@@ -4,7 +4,7 @@ Settled choices for Done. Each one can be revisited; when it changes, update thi
 
 ## Shape
 
-Done is a personal assistant that runs 24/7 on a single always-on VM and is used from a phone and a laptop through an installable PWA over a private network (Tailscale HTTPS). The public repository holds code only. Logins, tokens, browser profiles, agent configuration and personal data live on the VM, outside the repository.
+Done is a personal assistant that runs 24/7 on a single always-on VM and is used from a Mac desktop app and an Android app over a private network (Tailscale HTTPS). The Mac gets the best experience; it is where most of the day happens. The public repository holds code only. Logins, tokens, browser profiles, agent configuration and personal data live on the VM, outside the repository.
 
 ## Hosting
 
@@ -22,9 +22,11 @@ Provisional; chosen so work can start and replaceable later.
 | --- | --- |
 | Runtime and workspace | Bun, Bun workspaces |
 | Server | Elysia |
-| Database | PostgreSQL with Prisma |
+| Database | SQLite (one user, nightly backups) |
 | Contracts | Zod schemas shared by server and client |
-| Client | React PWA (Vite), web push |
+| Client | One React web app (Vite); Tauri 2 on the Mac; Capacitor on Android with a native home-screen widget |
+| Design system | W3C design tokens, theme presets plus custom accent, mascot packs |
+| AI engine | Hermes Agent behind a single interface, on ChatGPT Pro; dots as an experiment |
 | Browser automation | Playwright with a persistent Chromium profile |
 
 ## Core and plugins
@@ -64,12 +66,12 @@ Integration specifics (repositories, boards, project keys, calendar links) are c
 
 ## Notifications
 
-- PWA web push for new school items, mentions, deadlines, finished agent runs and re-login requests.
+- Native notifications (Mac through Tauri, Android through Capacitor push) for new school items, mentions, deadlines, finished agent runs and re-login requests.
 - Debounced: repeated failures are reported once, and recovery is reported once.
 
 ## Build order
 
-1. Server skeleton on the VM, reachable from the phone as an installable PWA, with health endpoint.
+1. Server skeleton on the VM with health endpoint; client proof of concept on the Mac and Android.
 2. Classroom reader behind a manual trigger.
 3. Tasks with notes, attachments and agent runs.
 4. Calendars.
