@@ -10,3 +10,4 @@ target/
 android/
 ios/
 *.tsbuildinfo
+.claude/
