@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1512" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Done.</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="/icons/icon-192.png" alt="" class="mark" />
+      <div>
+        <h1>Done<span class="dot">.</span></h1>
+        <p class="sub">VM spike</p>
+      </div>
+      <span id="health-pill" class="pill">checking</span>
+    </header>
+
+    <main>
+      <section class="card" id="system">
+        <h2>Server</h2>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <section class="card">
+        <h2>Classroom</h2>
+        <p class="hint">Reads your classes and To-do list with the signed-in browser on the server.</p>
+        <div class="row">
+          <button id="classroom-check" class="primary">Check now</button>
+          <button id="classroom-login">Open sign-in</button>
+        </div>
+        <p id="login-info" class="hint hidden"></p>
+      </section>
+
+      <section class="card">
+        <h2>Agent</h2>
+        <div class="segmented" id="engine">
+          <button data-engine="codex" class="active">Codex</button>
+          <button data-engine="claude">Claude</button>
+        </div>
+        <textarea id="prompt" rows="3" placeholder="Ask for research, a study summary, a plan…"></textarea>
+        <div class="row">
+          <button id="agent-run" class="primary">Run in background</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Notifications</h2>
+        <div class="row">
+          <button id="push-enable">Enable on this device</button>
+          <button id="push-test">Send test</button>
+        </div>
+        <p id="push-info" class="hint"></p>
+      </section>
+
+      <section class="card">
+        <h2>Activity</h2>
+        <ul id="jobs" class="jobs"></ul>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

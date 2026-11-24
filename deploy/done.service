@@ -1,0 +1,17 @@
+[Unit]
+Description=Done. assistant server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/done
+EnvironmentFile=%h/.config/done/env
+ExecStart=%h/.bun/bin/bun src/server.ts
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
