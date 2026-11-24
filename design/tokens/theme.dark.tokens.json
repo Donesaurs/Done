@@ -1,0 +1,112 @@
+{
+  "theme": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.forest.950}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.forest.900}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.forest.800}"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.forest.950}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.forest.800}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.forest.700}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.sun.400}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.cream.100}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.forest.300}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.forest.400}"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.forest.950}"
+      }
+    },
+    "accent": {
+      "fill": {
+        "$type": "color",
+        "$value": "{color.dino.400}"
+      },
+      "fill-pressed": {
+        "$type": "color",
+        "$value": "{color.dino.500}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.dino.300}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.forest.700}"
+      },
+      "celebrate": {
+        "$type": "color",
+        "$value": "{color.sun.500}"
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.dino.400}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.sun.400}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.coral.400}"
+      }
+    },
+    "habit": {
+      "water": {
+        "$type": "color",
+        "$value": "{color.sky.400}"
+      },
+      "sleep": {
+        "$type": "color",
+        "$value": "{color.lavender.400}"
+      },
+      "meals": {
+        "$type": "color",
+        "$value": "{color.peach.400}"
+      },
+      "move": {
+        "$type": "color",
+        "$value": "{color.coral.400}"
+      },
+      "study": {
+        "$type": "color",
+        "$value": "{color.dino.400}"
+      }
+    }
+  }
+}
