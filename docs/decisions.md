@@ -24,7 +24,7 @@ Provisional; chosen so work can start and replaceable later.
 | Server | Elysia |
 | Database | SQLite (one user, nightly backups) |
 | Contracts | Zod schemas shared by server and client |
-| Client | One React web app (Vite); Tauri 2 on the Mac; Capacitor on Android with a native home-screen widget |
+| Clients | Mac: React (Vite) in Tauri 2. Android: Expo (React Native) with a home-screen widget. Shared tokens, core logic, contracts and API client |
 | Design system | W3C design tokens, theme presets plus custom accent, mascot packs |
 | AI engine | Hermes Agent behind a single interface, on ChatGPT Pro; dots as an experiment |
 | Browser automation | Playwright with a persistent Chromium profile |
@@ -66,7 +66,7 @@ Integration specifics (repositories, boards, project keys, calendar links) are c
 
 ## Notifications
 
-- Native notifications (Mac through Tauri, Android through Capacitor push) for new school items, mentions, deadlines, finished agent runs and re-login requests.
+- Native notifications (Mac through Tauri, Android through Expo push) for new school items, mentions, deadlines, finished agent runs and re-login requests.
 - Debounced: repeated failures are reported once, and recovery is reported once.
 
 ## Build order

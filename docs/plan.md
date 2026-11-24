@@ -64,10 +64,10 @@ If the model drives the browser every time, it improvises clicks on a page it ha
 ## Architecture
 
 ```
-Mac app (Tauri 2) ──┐                          ┌─ Hermes Agent (pinned) ── ChatGPT Pro
-Android (Capacitor ─┼── Tailscale HTTPS ── Done server ──┤        (HTTP only, localhost)
- + native widget)   │                     │  Bun + Elysia     └─ Codex CLI (code drafts in worktrees)
-Browser ────────────┘                     │
+Mac app (React + Tauri 2) ─┐                   ┌─ Hermes Agent (pinned) ── ChatGPT Pro
+Android app (Expo)  ───────┼─ Tailscale HTTPS ─ Done server ─┤        (HTTP only, localhost)
+                           │              │  Bun + Elysia    └─ Codex CLI (code drafts in worktrees)
+                           │              │
                                           │  SQLite (+ backups)
                                           ├─ Scheduler: briefings, nudges, polls
                                           ├─ Workers: Classroom (Playwright profile), GitHub, Jira, GitLab, Google Calendar, Gmail, Drive
@@ -83,15 +83,21 @@ Browser ────────────┘                     │
 
 ## Clients
 
-The Mac is where most of the day happens, so the desktop gets the best experience and the phone shares the same UI.
+The Mac is where most of the day happens, and the phone is used in short bursts. They get separate apps, each built for its platform, sharing everything except the components.
 
-- **One React web app** (Vite, TypeScript) is the only UI codebase. Layouts adapt: a wide multi-pane Today on the Mac, a single column on the phone.
-- **Mac: Tauri 2.** Menu bar popover, global hotkey for quick capture, native notifications, launch at login, changeable dock icon.
-- **Android: Capacitor.** The same app in a native shell, with push, speech recognition and haptics through plugins. The home-screen widget is a small native Android (Kotlin, Glance) component that calls the Done server directly.
-- **Browser** works too, for any other machine on the tailnet.
-- **Voice:** on-device recognition on Android; on the Mac, the native speech API through a Tauri plugin, with Groq Whisper through the server as fallback.
+- **Mac: React (Vite) in Tauri 2.** Wide multi-pane layouts, keyboard shortcuts, menu bar, global hotkey for quick capture, native notifications, launch at login.
+- **Android: Expo (React Native).** Native scrolling, gestures and haptics, a home-screen widget that logs without opening the app, on-device speech recognition, push.
+- **Shared packages:** design tokens (built to CSS variables and a TypeScript theme), `core` (streaks, goals, scheduling rules, theme generator, mascot state machine and pack loader), `contracts` (Zod schemas), and a typed API client.
+- **Same component names and props on both sides** (`Button`, `HabitRing`, `ProposalCard`), each app with a catalog screen, and lint rules that reject raw values in both.
+- **Voice:** on-device recognition on Android; the native speech API on the Mac through Tauri, with Groq Whisper through the server as fallback.
 
-A proof of concept comes first: the shell on both platforms, the menu bar and hotkey on the Mac, the widget logging water on Android, all talking to the spike server.
+```
+apps/server     apps/desktop     apps/mobile
+packages/tokens packages/core    packages/contracts   packages/api-client
+packs/themes    packs/mascots
+```
+
+A proof of concept comes first: the Mac hotkey and menu bar and the Android widget each log water on the spike server.
 
 ## Design system
 
@@ -110,7 +116,7 @@ Each phase ends with a check that decides whether to continue.
 
 | Phase | Goal | Done when |
 | --- | --- | --- |
-| 0. Prove the ground (this week) | VM with Hermes signed in to Pro; spike server talking to it; Classroom sign-in on the VM; one-day dot test; client proof of concept (Tauri on the Mac, Capacitor and a widget on Android). | Hermes answers through its API on the VM; a Classroom check lists your classes; we know whether a dot can call a write tool; the hotkey and the widget both log water on the server. |
+| 0. Prove the ground (this week) | VM with Hermes signed in to Pro; spike server talking to it; Classroom sign-in on the VM; one-day dot test; client proof of concept (Tauri on the Mac, Expo and a widget on Android). | Hermes answers through its API on the VM; a Classroom check lists your classes; we know whether a dot can call a write tool; the hotkey and the widget both log water on the server. |
 | 1. Foundation | Monorepo, tokens, theme engine, core components, catalog page, lint rules, data model, single-user login, backups. | The catalog renders on the Mac and Android in every theme; a raw color in code fails the check. |
 | 2. Daily loop | Today screen (wide on the Mac, single column on the phone), habits with streaks and charts, tasks, morning briefing, evening wrap-up, menu bar and hotkey capture, Android widget, notifications. | You open Done every day for 14 days. |
 | 3. Planning | Google Calendar (personal writable, others read-only), chat with cards, find free time, auto-reschedule proposals, voice input. | "Study for Thursday" ends with real events on your calendar. |
