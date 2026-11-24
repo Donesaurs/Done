@@ -35,6 +35,7 @@ Bun must be 1.4 or newer; older versions cannot drive Chromium over CDP.
 git clone https://github.com/Donesaurs/Done.git ~/done
 cd ~/done
 bun install
+cd apps/server
 sudo env PATH="$PATH" bunx playwright install-deps chromium
 bunx playwright install chromium
 ```
@@ -52,7 +53,9 @@ Optional second engine: install Claude Code and run `claude` once to sign in.
 ```sh
 mkdir -p ~/.config/done ~/.config/systemd/user
 echo "PATH=$PATH" > ~/.config/done/env
-cp ~/done/deploy/done.service ~/.config/systemd/user/
+echo "DONE_TOKEN=$(openssl rand -hex 24)" >> ~/.config/done/env
+grep DONE_TOKEN ~/.config/done/env
+cp ~/done/apps/server/deploy/done.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now done
 sudo loginctl enable-linger "$USER"

@@ -1,6 +1,6 @@
-import primitives from "./primitives.tokens.json" with { type: "json" };
-import darkTheme from "./theme.dark.tokens.json" with { type: "json" };
-import lightTheme from "./theme.light.tokens.json" with { type: "json" };
+import primitives from "./primitives.tokens.json";
+import darkTheme from "./theme.dark.tokens.json";
+import lightTheme from "./theme.light.tokens.json";
 
 type TokenNode = { $value?: unknown; $type?: string; [key: string]: unknown };
 

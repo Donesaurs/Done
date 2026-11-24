@@ -1,0 +1,34 @@
+{
+  "name": "@done/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@done/api-client": "workspace:*",
+    "@done/contracts": "workspace:*",
+    "@done/core": "workspace:*",
+    "@done/tokens": "workspace:*",
+    "@expo-google-fonts/figtree": "^0.4.1",
+    "@expo-google-fonts/fredoka": "^0.4.1",
+    "expo": "~58.0.26",
+    "expo-dev-client": "~58.0.21",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-android-widget": "^0.26.0",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "export:android": "expo export --platform android"
+  },
+  "private": true
+}

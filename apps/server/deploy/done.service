@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/done
+WorkingDirectory=%h/done/apps/server
 EnvironmentFile=%h/.config/done/env
 ExecStart=%h/.bun/bin/bun src/server.ts
 Restart=on-failure
