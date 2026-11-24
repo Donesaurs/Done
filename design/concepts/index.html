@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Done. Concepts</title>
+<meta name="description" content="Three design concepts for Done.: Meadow, Glasshouse and Pocket Pals. Example data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caprasimo&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="palettes">
+{
+  "meadow": {
+    "label": "Meadow",
+    "dark": {
+      "bg.canvas": "#121e18", "bg.surface": "#1a2a22", "bg.raised": "#23362c",
+      "text.primary": "#f3eedb", "text.secondary": "#bccab6", "text.muted": "#9fb1a3",
+      "accent.fill": "#9fd27a", "text.on-accent": "#13240e", "accent.text": "#b8e39a",
+      "accent.celebrate": "#f6b632", "text.on-celebrate": "#2b1b00",
+      "habit.water": "#7cc6e8", "habit.sleep": "#b6a8ee", "habit.meals": "#f1a96b", "habit.move": "#ef9282", "habit.study": "#74d6a4"
+    },
+    "light": {
+      "bg.canvas": "#ecefe0", "bg.surface": "#f7f8ee", "bg.raised": "#ffffff",
+      "text.primary": "#1c291e", "text.secondary": "#45574a", "text.muted": "#566859",
+      "accent.fill": "#3c6a2b", "text.on-accent": "#ffffff", "accent.text": "#355f26",
+      "accent.celebrate": "#f2a817", "text.on-celebrate": "#2b1b00",
+      "habit.water": "#1f6f96", "habit.sleep": "#5a4abf", "habit.meals": "#a65317", "habit.move": "#b0392b", "habit.study": "#187a55"
+    }
+  },
+  "glasshouse": {
+    "label": "Glasshouse",
+    "dark": {
+      "bg.canvas": "#0c1512", "bg.surface": "#16211d", "bg.raised": "#202d28",
+      "glass.alpha": "0.82", "backdrop.light": "#3d5a48", "backdrop.dark": "#07100c",
+      "text.primary": "#eef3ef", "text.secondary": "#b4c4bc", "text.muted": "#96a89f",
+      "accent.fill": "#8de6bf", "text.on-accent": "#0a2219", "accent.text": "#9cebc8",
+      "accent.celebrate": "#ffc14d", "text.on-celebrate": "#271900",
+      "hero.bg": "#c2eedb", "hero.text": "#0f2a20", "hero.muted": "#2f5444",
+      "habit.water": "#79c9f0", "habit.sleep": "#b7a9f5", "habit.meals": "#f7ad73", "habit.move": "#f39a8c", "habit.study": "#8de6bf"
+    },
+    "light": {
+      "bg.canvas": "#e3eae6", "bg.surface": "#f5f8f6", "bg.raised": "#ffffff",
+      "glass.alpha": "0.8", "backdrop.light": "#ffffff", "backdrop.dark": "#8fa89a",
+      "text.primary": "#14201b", "text.secondary": "#3d5047", "text.muted": "#51635a",
+      "accent.fill": "#11714e", "text.on-accent": "#ffffff", "accent.text": "#0f6a48",
+      "accent.celebrate": "#f0a816", "text.on-celebrate": "#241700",
+      "hero.bg": "#c6ecd9", "hero.text": "#0f2a20", "hero.muted": "#2f5444",
+      "habit.water": "#17719b", "habit.sleep": "#5f4bc9", "habit.meals": "#b05a1b", "habit.move": "#b93a2c", "habit.study": "#11714e"
+    }
+  },
+  "pals": {
+    "label": "Pocket Pals",
+    "dark": {
+      "bg.canvas": "#16152a", "bg.surface": "#201e37", "bg.raised": "#2b2947",
+      "text.primary": "#f4f2ff", "text.secondary": "#c6c2e2", "text.muted": "#a6a1c9",
+      "accent.fill": "#8ff0bf", "text.on-accent": "#0f2418", "accent.text": "#9ff3c9",
+      "accent.celebrate": "#ffcc4d", "text.on-celebrate": "#2a1d00",
+      "area.habits": "#ffcc4d", "area.habits.text": "#2a1d00",
+      "area.study": "#8ff0bf", "area.study.text": "#0f2418",
+      "area.work": "#aab8ff", "area.work.text": "#141a3d",
+      "habit.water": "#7dcdf5", "habit.sleep": "#bcaeff", "habit.meals": "#ffb27a", "habit.move": "#ff9a8f", "habit.study": "#8ff0bf"
+    },
+    "light": {
+      "bg.canvas": "#f3f0ff", "bg.surface": "#ffffff", "bg.raised": "#ffffff",
+      "text.primary": "#1d1a33", "text.secondary": "#48436a", "text.muted": "#5d587e",
+      "accent.fill": "#116b47", "text.on-accent": "#ffffff", "accent.text": "#0f6845",
+      "accent.celebrate": "#ffc93c", "text.on-celebrate": "#2a1d00",
+      "area.habits": "#ffd866", "area.habits.text": "#2a1d00",
+      "area.study": "#a6efca", "area.study.text": "#0f2418",
+      "area.work": "#c3cdff", "area.work.text": "#141a3d",
+      "habit.water": "#1a7aa6", "habit.sleep": "#5f4bc9", "habit.meals": "#b05a1b", "habit.move": "#b93a2c", "habit.study": "#11714e"
+    }
+  }
+}
+</script>
+<style>
+:root {
+  --gutter: 16px;
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --page-font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html[data-mode="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--canvas, #121e18);
+  color: var(--text, #f3eedb);
+  font: 400 16px/1.55 var(--page-font);
+  -webkit-font-smoothing: antialiased;
+  transition: background 380ms var(--ease), color 380ms var(--ease);
+  overflow-x: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--celebrate); outline-offset: 2px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  padding: 12px var(--gutter);
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+.wordmark { font: 600 22px/1 "Fredoka", ui-rounded, system-ui, sans-serif; letter-spacing: -0.01em; margin: 0; }
+.wordmark i { font-style: normal; color: var(--celebrate); }
+.bar small { color: var(--text-2); font-size: 13px; }
+@media (max-width: 700px) { .bar small { display: none; } .tabs { margin-left: 0; } }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); margin-left: auto; overflow-x: auto; max-width: 100%; }
+.tabs button, .modes button {
+  border: 0; background: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--text-2); white-space: nowrap; min-height: 40px;
+}
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.modes { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); }
+.modes button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
+
+.concept { display: none; padding: 0 var(--gutter) 80px; max-width: 1360px; margin: 0 auto; }
+.concept.active { display: block; }
+.intro { display: grid; gap: 24px; padding: 48px 0 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; } }
+.intro h2 { margin: 0 0 12px; font-size: clamp(44px, 9vw, 88px); line-height: 0.95; letter-spacing: -0.02em; font-weight: 400; }
+.intro p { margin: 0; max-width: 60ch; color: var(--text-2); font-size: 17px; }
+.intro p strong { color: var(--text); font-weight: 600; }
+.refs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.refs span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--text-2); }
+
+.palette { display: grid; gap: 10px; }
+.palette h3, .block h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-2); letter-spacing: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.sw { border-radius: 10px; padding: 8px; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; line-height: 1.25; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.sw b { font-weight: 600; font-size: 11px; }
+.sw span { font-variant-numeric: tabular-nums; opacity: 0.9; }
+
+.block { margin-top: 40px; display: grid; gap: 14px; }
+.block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; justify-content: space-between; }
+.block-head p { margin: 0; color: var(--text-2); font-size: 14px; }
+.frame { position: relative; width: 100%; overflow: hidden; border-radius: 14px; }
+.frame > .scaler { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.frame.full { overflow-x: auto; }
+.frame.full > .scaler { position: relative; transform: none !important; }
+.zoom { border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); background: none; border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--text-2); min-height: 36px; }
+.duo { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .duo { grid-template-columns: 412px minmax(0, 1fr); align-items: start; } }
+
+.details { display: grid; gap: 1px; grid-template-columns: minmax(0, 1fr); background: color-mix(in srgb, var(--text) 10%, transparent); border-radius: 16px; overflow: hidden; }
+@media (min-width: 760px) { .details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.details > div { background: var(--canvas); padding: 20px; }
+.details h4 { margin: 0 0 6px; font-size: 15px; }
+.details p, .details li { margin: 0; color: var(--text-2); font-size: 15px; max-width: 62ch; }
+.details ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.details code { font-size: 13px; }
+
+.mascot-panel { display: grid; gap: 16px; background: var(--surface); border-radius: 20px; padding: 20px; }
+.states { display: flex; flex-wrap: wrap; gap: 6px; }
+.states button, .chip-btn { border: 1px solid color-mix(in srgb, var(--text) 16%, transparent); background: none; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--text-2); min-height: 36px; }
+.states button[aria-pressed="true"], .chip-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.stage { display: grid; place-items: center; min-height: 260px; border-radius: 16px; background: var(--raised); position: relative; overflow: hidden; }
+.stage .dino { width: 220px; height: 220px; }
+.area-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.area-row figure { margin: 0; background: var(--raised); border-radius: 14px; padding: 10px 6px 8px; text-align: center; font-size: 13px; color: var(--text-2); }
+.area-row svg { width: 100%; max-width: 110px; height: auto; display: block; margin: 0 auto; }
+.hue { display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
+.hue input { width: 100%; accent-color: var(--accent); }
+
+.moment { position: relative; height: 400px; border-radius: 20px; overflow: hidden; display: grid; place-items: center; }
+.moment .say { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; z-index: 3; }
+.moment .say b { display: block; font-size: clamp(44px, 12vw, 76px); line-height: 1; letter-spacing: -0.01em; }
+.moment .say small { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.moment .replay { position: absolute; top: 14px; right: 14px; z-index: 4; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; min-height: 40px; background: var(--raised); color: var(--text); }
+.moment .ltr { display: inline-block; }
+.moment.play .ltr { animation: ltr 900ms var(--bounce) both; animation-delay: calc(var(--i) * 60ms); }
+.moment.play .say small { animation: fade 400ms 700ms both; }
+@keyframes ltr { 0% { transform: translateY(40px) scale(0.6); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.mock-tag { position: absolute; z-index: 30; font: 600 11px/1 var(--page-font); padding: 5px 8px; border-radius: 999px; background: var(--celebrate); color: var(--on-celebrate); letter-spacing: 0.01em; }
+
+.mac { width: 1280px; height: 800px; position: relative; overflow: hidden; border-radius: 12px; background: var(--canvas); color: var(--text); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent); }
+.lights { position: absolute; top: 18px; left: 18px; display: flex; gap: 8px; z-index: 10; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+.phone { width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 44px; background: var(--canvas); color: var(--text); box-shadow: 0 0 0 10px #0a0a0a, 0 0 0 11px #2a2a2a, 0 30px 60px -20px rgba(0, 0, 0, 0.5); margin: 11px; }
+.phone-wrap { padding: 0; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font: 600 14px/1 var(--page-font); z-index: 20; }
+.status .cam { position: absolute; left: 50%; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: #050505; transform: translateX(-50%); }
+.status .icons { display: flex; gap: 6px; align-items: center; }
+.status .icons i { display: block; width: 16px; height: 10px; border-radius: 2px; background: currentColor; opacity: 0.85; }
+.status .icons i:first-child { width: 14px; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-radius: 0; }
+.status .icons i:last-child { width: 22px; border-radius: 3px; }
+.gesture { position: absolute; bottom: 8px; left: 50%; width: 120px; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.5; transform: translateX(-50%); z-index: 20; }
+
+.ring { display: block; }
+.ring circle { fill: none; }
+.ai-mark { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+
+.dino { overflow: visible; }
+.dino .whole { transform-origin: 110px 206px; }
+.dino .head-g { transform-origin: 112px 96px; }
+.dino .arm-up { transform-origin: 138px 122px; }
+.dino .eyes-open, .dino .eyes-sleep, .dino .dots, .dino .zz, .dino .bang-n { display: none; }
+.dino.is-curious .eyes-happy, .dino.is-nudge .eyes-happy, .dino.is-sleepy .eyes-happy { display: none; }
+.dino.is-curious .eyes-open, .dino.is-nudge .eyes-open { display: inline; }
+.dino.is-sleepy .eyes-sleep, .dino.is-sleepy .zz, .dino.is-curious .dots, .dino.is-nudge .bang-n { display: inline; }
+.dino.is-sleepy .bang, .dino.is-curious .bang, .dino.is-nudge .bang { display: none; }
+.dino.is-idle .whole { animation: breathe 3.4s ease-in-out infinite; }
+.dino.is-idle .eyes-happy { animation: none; }
+.dino.is-cheer .whole { animation: hop 1s var(--bounce) infinite; }
+.dino.is-cheer .arm-up, .dino.is-celebrate .arm-up { animation: wave 0.5s ease-in-out infinite alternate; }
+.dino.is-curious .head-g { transform: rotate(-7deg); }
+.dino.is-curious .dots circle { animation: dot 1.2s ease-in-out infinite; }
+.dino.is-curious .dots circle:nth-child(2) { animation-delay: 0.15s; }
+.dino.is-curious .dots circle:nth-child(3) { animation-delay: 0.3s; }
+.dino.is-sleepy .head-g { transform: rotate(7deg) translateY(4px); }
+.dino.is-sleepy .whole { animation: breathe 5s ease-in-out infinite; }
+.dino.is-sleepy .zz text { animation: zz 3s ease-in-out infinite; }
+.dino.is-nudge .whole { animation: nudge 1.6s ease-in-out infinite; }
+.dino.is-nudge .bang-n { animation: dot 0.8s ease-in-out infinite; }
+.dino.is-celebrate .whole { animation: jump 0.9s var(--bounce) infinite; }
+.dino .eyes-open .lid { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.025); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(-3deg); } 70% { transform: translateY(0) scale(1.04, 0.96); } }
+@keyframes jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, 0.9); } 45% { transform: translateY(-34px) scale(0.96, 1.05) rotate(-4deg); } 80% { transform: translateY(0) scale(1.05, 0.95); } }
+@keyframes wave { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes zz { 0% { opacity: 0; transform: translate(0, 6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px); } }
+@keyframes nudge { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-4deg); } 86% { transform: rotate(3deg); } 93% { transform: rotate(-2deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+[data-c="meadow"] { --display: "Caprasimo", "Cooper Black", Georgia, serif; --body: "Figtree", system-ui, -apple-system, sans-serif; }
+[data-c="meadow"] .intro h2 { font-family: var(--display); }
+[data-c="meadow"] { --sky-a: #1f3a44; --sky-b: #5f806b; --hill-far: #3b5f47; --hill-mid: #26452f; --hill-near: #13281b; --field: #2c5130; --sun: #f6b632; --count: var(--celebrate); --now-text: var(--celebrate); }
+html[data-mode="light"] [data-c="meadow"] { --sky-a: #d6e3df; --sky-b: #f1f0dc; --hill-far: #a9c08a; --hill-mid: #7fa463; --hill-near: #2f5f3e; --field: #a7c36a; --sun: #f6b632; --count: var(--accent-text); --now-text: var(--text); }
+.m-paint { position: absolute; inset: 0; overflow: hidden; }
+.m-paint svg, .m-paint canvas { position: absolute; left: 0; width: 100%; }
+.m-paint svg { top: 0; height: 100%; }
+.m-paint canvas { bottom: 0; }
+.m-card { position: relative; padding: 18px 18px 16px; isolation: isolate; }
+.m-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); border-radius: 18px 22px 16px 20px; filter: url(#rough); }
+.m-card h3 { margin: 0 0 12px; font: 400 20px/1.2 var(--display); }
+.m-mac { display: grid; grid-template-columns: 228px minmax(0, 1fr); font-family: var(--body); }
+.m-side { position: relative; padding: 58px 18px 18px; display: flex; flex-direction: column; gap: 22px; z-index: 2; }
+.m-side::before { content: ""; position: absolute; inset: 0 -6px 0 0; z-index: -1; background: var(--surface); filter: url(#rough); }
+.m-word { font: 400 30px/1 var(--display); margin: 0 0 0 6px; }
+.m-word i, .m-greet h1 i { font-style: normal; color: var(--celebrate); }
+.m-nav { display: grid; gap: 2px; }
+.m-nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 15px; isolation: isolate; }
+.m-nav a i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.m-nav a.on { color: var(--on-accent); }
+.m-nav a.on::before { content: ""; position: absolute; inset: 0 -4px; z-index: -1; background: var(--accent); border-radius: 12px 16px 10px 14px; filter: url(#rough); }
+.m-nav a.on i { opacity: 1; }
+.m-side .foot { margin-top: auto; display: grid; gap: 10px; color: var(--text-3); font-size: 13px; }
+.m-side kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border-radius: 6px; background: var(--raised); color: var(--text-2); }
+.m-main { display: grid; grid-template-rows: 236px minmax(0, 1fr); min-width: 0; }
+.m-hero { position: relative; }
+.m-greet { position: absolute; left: 36px; top: 40px; z-index: 3; }
+.m-greet h1 { margin: 0; font: 400 46px/1 var(--display); color: #fbf6e6; text-shadow: 0 2px 14px rgba(10, 25, 15, 0.45); }
+html[data-mode="light"] .m-greet h1 { color: #1c291e; text-shadow: 0 1px 10px rgba(255, 255, 240, 0.7); }
+.m-greet p { margin: 8px 0 0; font-weight: 600; color: #e8ecdc; text-shadow: 0 1px 8px rgba(10, 25, 15, 0.5); }
+html[data-mode="light"] .m-greet p { color: #2a3a2c; text-shadow: 0 1px 8px rgba(255, 255, 240, 0.8); }
+.m-hero .dino { position: absolute; right: 70px; bottom: -2px; width: 150px; height: 150px; z-index: 3; }
+.m-grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 16px; padding: 18px 24px 20px; min-height: 0; }
+.m-col { display: grid; gap: 16px; align-content: start; min-height: 0; }
+.m-tl { display: grid; gap: 4px; }
+.m-tl li { list-style: none; display: grid; grid-template-columns: 52px 8px minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px 0; }
+.m-tl { margin: 0; padding: 0; }
+.m-tl time { font-variant-numeric: tabular-nums; color: var(--text-3); font-size: 14px; }
+.m-tl .stroke { width: 8px; height: 34px; border-radius: 4px; filter: url(#rough); }
+.m-tl b { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.m-tl small { color: var(--text-3); font-size: 13px; }
+.m-tl li.done b { color: var(--text-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.m-tl li.next { position: relative; }
+.m-tl li.next::after { content: "Next"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--celebrate); color: var(--on-celebrate); }
+.m-tl li.m-now { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--now-text); font-size: 12px; font-weight: 700; }
+.m-tl li.m-now span:last-child { height: 2px; background: var(--celebrate); border-radius: 2px; filter: url(#rough); }
+.m-habits { display: grid; gap: 8px; }
+.m-habit { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.m-habit b { font-weight: 600; font-size: 15px; }
+.m-habit span { color: var(--text-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.m-exam .count { display: flex; align-items: baseline; gap: 10px; }
+.m-exam .count b { font: 400 44px/1 var(--display); color: var(--count); white-space: nowrap; }
+.m-exam p { margin: 4px 0 0; color: var(--text-2); font-size: 14px; }
+.m-bar { height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--text) 12%, transparent); margin: 12px 0 6px; overflow: hidden; }
+.m-bar i { display: block; height: 100%; width: 64%; background: var(--study); border-radius: 6px; filter: url(#rough); }
+.m-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14px; background: var(--raised); color: var(--text); }
+.m-btn.primary { background: var(--accent); color: var(--on-accent); }
+.m-btn.quiet { background: none; color: var(--text-2); padding: 0 8px; }
+.m-ai { display: grid; gap: 10px; }
+.m-ai .ai-mark { background: var(--raised); color: var(--accent-text); width: max-content; }
+.m-ai p { margin: 0; color: var(--text-2); font-size: 14px; }
+.m-ai .row { display: flex; gap: 6px; }
+.m-ai b.title { font: 400 19px/1.25 var(--display); color: var(--text); }
+.m-inbox { display: grid; gap: 2px; margin: 0; padding: 0; }
+.m-inbox li { list-style: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px dashed color-mix(in srgb, var(--text) 14%, transparent); }
+.m-inbox li:first-child { border-top: 0; }
+.m-inbox .src { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--raised); color: var(--text-2); }
+.m-inbox b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-inbox small { color: var(--text-3); font-size: 12.5px; }
+.m-inbox time { color: var(--text-3); font-size: 12.5px; }
+
+.m-phone { font-family: var(--body); }
+.m-phone .m-hero { position: absolute; top: 0; left: 0; right: 0; height: 260px; }
+.m-phone .m-greet { left: 22px; top: 62px; }
+.m-phone .m-greet h1 { font-size: 34px; }
+.m-phone .m-hero .dino { right: 14px; bottom: -6px; width: 118px; height: 118px; }
+.m-phone .scroll { position: absolute; top: 246px; left: 0; right: 0; bottom: 0; padding: 0 14px 100px; display: grid; gap: 12px; align-content: start; }
+.m-rings { display: flex; justify-content: space-between; }
+.m-rings figure { margin: 0; display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--text-2); font-weight: 600; }
+.m-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.m-next small { color: var(--text-3); font-size: 13px; }
+.m-next b { display: block; font: 400 20px/1.2 var(--display); }
+.m-tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 10px 18px 26px; display: flex; justify-content: space-around; align-items: center; z-index: 10; isolation: isolate; }
+.m-tabbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); filter: url(#rough); }
+.m-tabbar a { display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--text-3); text-decoration: none; }
+.m-tabbar a i { width: 22px; height: 6px; border-radius: 3px; background: currentColor; opacity: 0.5; }
+.m-tabbar a.on { color: var(--accent-text); }
+.m-tabbar a.on i { opacity: 1; height: 8px; }
+.m-fab { position: absolute; right: 18px; bottom: 98px; width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--accent); color: var(--on-accent); font: 400 28px/1 var(--display); z-index: 11; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); }
+
+.m-moment .m-paint svg { height: 100%; }
+.m-moment .say b { font-family: var(--display); font-weight: 400; color: #fbf6e6; text-shadow: 0 3px 0 #1b3626, 0 6px 24px rgba(0, 0, 0, 0.35); }
+html[data-mode="light"] .m-moment .say b { color: #1c291e; text-shadow: 0 3px 0 var(--celebrate), 0 6px 24px rgba(255, 255, 240, 0.6); }
+.m-moment .say small { background: var(--celebrate); color: var(--on-celebrate); }
+.m-moment .dino { position: absolute; width: 170px; height: 170px; bottom: 150px; left: 50%; margin-left: -85px; z-index: 2; }
+.splash { position: absolute; border-radius: 50% 40% 55% 45%; filter: url(#paint-edge); transform-origin: center; opacity: 0; z-index: 1; }
+.m-moment.play .splash { animation: splat 900ms var(--bounce) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes splat { 0% { opacity: 0; transform: rotate(var(--r)) scale(0.1); } 50% { opacity: 1; } 100% { opacity: 1; transform: rotate(var(--r)) scale(1); } }
+.splash { transform: rotate(var(--r)); }
+
+[data-c="glasshouse"] { --display: "Fredoka", ui-rounded, system-ui, sans-serif; --body: "Onest", system-ui, -apple-system, sans-serif; --glass: color-mix(in srgb, var(--surface) 82%, transparent); --line: color-mix(in srgb, var(--text) 10%, transparent); }
+html[data-mode="light"] [data-c="glasshouse"] { --glass: color-mix(in srgb, var(--surface) 80%, transparent); }
+[data-c="glasshouse"] .intro h2 { font-family: var(--display); font-weight: 600; }
+.g-back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-glass { background: var(--glass); backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent); }
+.g-mac { font-family: var(--body); }
+.g-menubar { position: absolute; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; gap: 18px; padding: 0 16px 0 90px; font-size: 13px; font-weight: 500; z-index: 6; background: color-mix(in srgb, var(--canvas) 45%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.g-menubar .right { margin-left: auto; display: flex; gap: 14px; align-items: center; color: var(--text-2); }
+.g-menubar .dn { display: grid; place-items: center; width: 26px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.g-mac .lights { top: 9px; }
+.g-side { position: absolute; top: 42px; left: 12px; bottom: 12px; width: 220px; border-radius: 22px; padding: 18px 12px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+.g-word { font: 600 26px/1 var(--display); margin: 2px 8px 14px; }
+.g-word i { font-style: normal; color: var(--celebrate); }
+.g-nav { display: grid; gap: 2px; }
+.g-nav a { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; color: var(--text-2); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+.g-nav a.on { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.g-nav small { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.g-group { font-size: 12px; font-weight: 600; color: var(--text-3); padding: 0 10px; margin: 12px 0 0; }
+.g-side .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); font-size: 13px; color: var(--text-2); }
+.g-side .me svg { width: 44px; height: 44px; flex: none; }
+.g-main { position: absolute; top: 42px; left: 244px; right: 12px; bottom: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; z-index: 2; }
+.g-head { display: flex; align-items: end; justify-content: space-between; padding: 6px 8px 0; }
+.g-head h1 { margin: 0; font: 600 34px/1.1 var(--display); letter-spacing: -0.01em; }
+.g-head p { margin: 2px 0 0; color: var(--text-2); font-size: 14px; }
+.g-seg { display: inline-flex; padding: 3px; border-radius: 999px; gap: 2px; }
+.g-seg span { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.g-seg span.on { background: var(--raised); color: var(--text); }
+.g-row { display: grid; grid-template-columns: 1.75fr 0.85fr 1.1fr; gap: 12px; position: relative; }
+.g-hero { position: relative; border-radius: 22px; padding: 20px 22px; background: var(--hero-bg); color: var(--hero-text); min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 12px; }
+.g-hero .k { font-size: 13px; color: var(--hero-muted); font-weight: 500; }
+.g-hero .big { font: 600 64px/1 var(--display); letter-spacing: -0.02em; margin-top: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.g-hero .big small { font-size: 26px; color: var(--hero-muted); }
+.g-hero p { margin: 6px 0 0; font-size: 14px; color: var(--hero-muted); }
+.g-bubbles { position: relative; }
+.g-bubble { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 11px; line-height: 1.15; font-weight: 600; color: #0f1a15; background: color-mix(in srgb, var(--b) var(--bubble-mix, 100%), #ffffff); }
+html[data-mode="light"] .g-bubble { --bubble-mix: 42%; }
+.g-bubbles.rowed { display: flex; align-items: center; justify-content: space-between; }
+.g-bubbles.rowed .g-bubble { position: static; flex: none; }
+.g-bubble b { display: block; font: 600 15px/1 var(--display); }
+.g-card { border-radius: 20px; padding: 16px 18px; position: relative; }
+.g-card h3 { margin: 0; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.g-exam .num { font: 600 52px/1 var(--display); margin-top: 22px; }
+.g-exam .num small { font-size: 18px; color: var(--text-2); font-weight: 500; }
+.g-exam p { margin: 4px 0 0; color: var(--text-2); font-size: 13.5px; }
+.g-exam .pill { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--celebrate) 22%, transparent); color: var(--text); }
+.g-track { position: relative; padding: 14px 18px 16px; border-radius: 20px; }
+.g-hours { display: grid; grid-template-columns: repeat(14, 1fr); font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.g-lane { position: relative; height: 54px; margin-top: 10px; }
+.g-block { position: absolute; top: 0; padding-top: 18px; font-size: 12.5px; line-height: 1.3; white-space: nowrap; }
+.g-block::before { content: ""; position: absolute; top: 0; left: 0; width: var(--w); height: 10px; border-radius: 5px; background: var(--c); }
+.g-block b { display: block; font-weight: 600; }
+.g-block span { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.g-block.done { opacity: 0.55; }
+.g-nowline { position: absolute; top: -8px; bottom: 0; width: 2px; background: var(--celebrate); border-radius: 2px; }
+.g-nowline::before { content: "10:40"; position: absolute; top: -18px; left: -16px; font-size: 11px; font-weight: 700; color: var(--now-text, var(--celebrate)); }
+html[data-mode="light"] [data-c="glasshouse"] { --now-text: var(--text); }
+.g-bottom { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; min-height: 0; }
+.g-ai { overflow: hidden; }
+.g-ai::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -50px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), transparent); filter: blur(14px); pointer-events: none; }
+.g-ai .ai-mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text); }
+.g-ai b.title { display: block; font: 600 22px/1.2 var(--display); margin: 14px 0 6px; }
+.g-ai p { margin: 0; font-size: 14px; color: var(--text-2); max-width: 44ch; }
+.g-ai .row { display: flex; gap: 8px; margin-top: 16px; position: relative; z-index: 1; }
+.g-btn { border: 0; min-height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 14px; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.g-btn.primary { background: var(--accent); color: var(--on-accent); }
+.g-inbox { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
+.g-inbox .hd { display: flex; justify-content: space-between; align-items: center; }
+.g-table { display: grid; font-size: 13.5px; }
+.g-table > div { display: grid; grid-template-columns: 28px minmax(0, 1.8fr) 1fr 0.9fr 56px; gap: 12px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); }
+.g-table > div.th { border-top: 0; color: var(--text-3); font-size: 12px; padding-top: 4px; }
+.g-table .ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.g-table b { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-table small, .g-table .muted { color: var(--text-3); font-size: 12px; }
+.g-table .st { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12.5px; }
+.g-table .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--text-3)); }
+.g-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.g-cards > div { border-radius: 14px; padding: 12px; background: color-mix(in srgb, var(--text) 6%, transparent); font-size: 13px; }
+.g-cards b { display: block; margin: 8px 0 4px; font-weight: 600; }
+.g-inbox[data-view="table"] .g-cards, .g-inbox[data-view="cards"] .g-table { display: none; }
+.g-inbox.morph .g-table, .g-inbox.morph .g-cards { animation: morph 420ms var(--ease) both; }
+@keyframes morph { from { opacity: 0; filter: blur(8px); transform: translateY(8px) scale(0.98); } to { opacity: 1; filter: none; transform: none; } }
+.g-row > .dino { position: absolute; width: 110px; height: 110px; left: 545px; top: -76px; z-index: 0; }
+.g-row > :not(.dino) { position: relative; z-index: 1; }
+
+.g-phone { font-family: var(--body); }
+.g-phone .scroll { position: absolute; inset: 44px 12px 0; display: grid; gap: 10px; align-content: start; }
+.g-phone .g-head { padding: 8px 6px 4px; }
+.g-phone .g-head h1 { font-size: 30px; }
+.g-phone .g-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 18px; }
+.g-phone .g-hero .big { margin-top: 14px; font-size: 52px; }
+.g-phone .g-bubbles { height: 112px; margin-top: 8px; }
+.g-phone .g-list { border-radius: 20px; padding: 6px 14px; }
+.g-phone .g-list > div { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.g-phone .g-list > div:first-child { border-top: 0; }
+.g-phone .g-list time { color: var(--text-3); font-variant-numeric: tabular-nums; font-size: 13px; }
+.g-phone .g-list b { font-weight: 600; display: block; }
+.g-phone .g-list small { color: var(--text-3); font-size: 12.5px; }
+.g-phone .g-list .dotc { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.g-dock { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; z-index: 10; }
+.g-dock span { padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.g-dock span.on { background: var(--accent); color: var(--on-accent); }
+.g-pop { width: 100%; max-width: 380px; border-radius: 22px; padding: 14px; display: grid; gap: 10px; position: relative; overflow: hidden; }
+.g-pop .comp { border-radius: 16px; padding: 12px; background: color-mix(in srgb, var(--text) 7%, transparent); display: grid; gap: 10px; font-size: 15px; }
+.g-pop .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-pop .chips span { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text-2); }
+.g-pop .chips span.on { background: var(--raised); color: var(--text); }
+.g-pop .done-row { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.g-pop .done-row i { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: var(--on-accent); font-style: normal; font-weight: 800; }
+.g-pop .done-row small { display: block; color: var(--text-3); font-size: 12.5px; }
+.g-moment .g-back { position: absolute; }
+.g-moment .panel { position: relative; z-index: 2; width: min(460px, 90%); height: 330px; border-radius: 28px; display: grid; place-items: center; overflow: hidden; }
+.g-moment .bloom { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, transparent), transparent 70%); opacity: 0.0; filter: blur(10px); }
+.g-moment.play .bloom { animation: bloom 1200ms var(--ease) both; }
+@keyframes bloom { 0% { opacity: 0; transform: scale(0.2); } 40% { opacity: 0.9; } 100% { opacity: 0.35; transform: scale(1); } }
+.g-moment .dino { position: absolute; width: 150px; height: 150px; left: 50%; margin-left: -75px; top: 16px; z-index: 1; }
+.g-moment.play .dino { animation: peek 900ms var(--bounce) both; }
+@keyframes peek { from { transform: translateY(120px); } to { transform: none; } }
+.g-moment .say { bottom: 50px; }
+.g-moment .say b { font-family: var(--display); font-weight: 700; color: var(--text); }
+.g-moment .say small { background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--text); backdrop-filter: blur(10px); }
+.g-moment.play .o { display: inline-block; animation: stretch 900ms var(--bounce) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes stretch { 0% { transform: scaleX(0.2); } 100% { transform: none; } }
+
+[data-c="pals"] { --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif; --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif; }
+[data-c="pals"] .intro h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; }
+.pal { overflow: visible; }
+.pal .eyes { transform: translate(calc(var(--gx, 0) * 2.6px), calc(var(--gy, 0) * 2px)); transition: transform 120ms linear; }
+.pal .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.pal.bob { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.pal.working { animation: work 0.9s ease-in-out infinite; transform-origin: 50% 90%; }
+.pal.done { animation: palhop 0.8s var(--bounce) infinite; transform-origin: 50% 90%; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes work { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes palhop { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-18%) scale(0.95, 1.06); } 60% { transform: translateY(0) scale(1.06, 0.94); } }
+.p-mac { display: grid; grid-template-columns: 92px minmax(0, 1fr); font-family: var(--body); }
+.p-rail { padding: 52px 10px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); }
+.p-rail a { width: 68px; display: grid; justify-items: center; gap: 2px; padding: 6px 0 8px; border-radius: 18px; color: var(--text-2); text-decoration: none; font-size: 12px; font-weight: 700; }
+.p-rail a svg { width: 46px; height: 46px; }
+.p-rail a.on { background: var(--raised); color: var(--text); }
+.p-rail .word { font: 800 22px/1 var(--display); letter-spacing: -0.04em; margin-bottom: 10px; }
+.p-rail .word i { font-style: normal; color: var(--celebrate); }
+.p-main { padding: 30px 28px 22px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 18px; min-width: 0; }
+.p-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.p-head h1 { margin: 0; font: 800 54px/0.95 var(--display); letter-spacing: -0.045em; max-width: 14ch; }
+.p-head p { margin: 0 0 4px; color: var(--text-2); font-size: 15px; text-align: right; }
+.p-band { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; position: relative; }
+.p-band .hr { grid-row: 1; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.p-band .blk { grid-row: 2; height: 46px; border-radius: 14px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: flex; align-items: center; }
+.p-band .blk.done { filter: saturate(0.35); text-decoration: line-through; }
+.p-band .now { position: absolute; top: 16px; bottom: -6px; width: 3px; border-radius: 3px; background: var(--text); }
+.p-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; min-height: 0; padding-top: 30px; }
+.p-area { position: relative; border-radius: 28px; padding: 54px 18px 18px; display: grid; gap: 12px; align-content: start; }
+.p-area > .pal { position: absolute; top: -40px; left: 18px; width: 84px; height: 84px; }
+.p-area h2 { position: absolute; top: 14px; left: 112px; margin: 0; font: 800 26px/1 var(--display); letter-spacing: -0.03em; }
+.p-area .meta { position: absolute; top: 18px; right: 18px; font-size: 13px; font-weight: 700; opacity: 0.85; }
+.p-area.habits { background: var(--area-habits); color: var(--area-habits-text); }
+.p-area.study { background: var(--area-study); color: var(--area-study-text); }
+.p-area.work { background: var(--area-work); color: var(--area-work-text); }
+.p-inner { background: var(--surface); color: var(--text); border-radius: 18px; padding: 14px; }
+.p-rings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.p-rings figure { margin: 0; display: grid; justify-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.p-quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.p-btn { border: 0; min-height: 40px; padding: 0 14px; border-radius: 14px; font-weight: 700; font-size: 14px; background: var(--raised); color: var(--text); font-family: var(--body); }
+.p-btn.primary { background: var(--accent); color: var(--on-accent); }
+.p-btn.ink { background: rgba(0, 0, 0, 0.82); color: #fff; }
+.p-exam .big { font: 800 60px/0.9 var(--display); letter-spacing: -0.05em; }
+.p-exam .big small { font-size: 20px; letter-spacing: -0.02em; }
+.p-exam p { margin: 6px 0 0; font-size: 14px; font-weight: 600; }
+.p-cardstack { display: flex; gap: 6px; margin-top: 10px; }
+.p-cardstack i { flex: 1; height: 10px; border-radius: 5px; background: rgba(0, 0, 0, 0.18); }
+.p-cardstack i.on { background: rgba(0, 0, 0, 0.78); }
+.p-topics { display: grid; gap: 6px; margin: 0; padding: 0; }
+.p-topics li { list-style: none; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-2); }
+.p-topics li b { color: var(--text); font-weight: 600; }
+.p-later { display: grid; gap: 4px; font-size: 13.5px; }
+.p-later b { font: 800 16px/1.2 var(--display); letter-spacing: -0.02em; }
+.p-later span:last-child { color: var(--text-2); }
+.p-inbox { display: grid; gap: 8px; margin: 0; padding: 0; }
+.p-inbox li { list-style: none; background: var(--surface); color: var(--text); border-radius: 16px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+.p-inbox b { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-inbox small { color: var(--text-3); font-size: 12.5px; grid-column: 1; }
+.p-inbox time { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 12.5px; color: var(--text-3); }
+.p-say { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px; align-items: start; }
+.p-say svg { width: 60px; height: 60px; }
+.p-bubble { background: var(--raised); color: var(--text); border-radius: 18px 18px 18px 4px; padding: 12px 14px; display: grid; gap: 8px; }
+.p-bubble .ai-mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-text); width: max-content; }
+.p-bubble b { font: 800 17px/1.2 var(--display); letter-spacing: -0.02em; }
+.p-bubble p { margin: 0; color: var(--text-2); font-size: 13.5px; }
+.p-phone { font-family: var(--body); }
+.p-phone .scroll { position: absolute; inset: 44px 14px 0; display: grid; gap: 14px; align-content: start; }
+.p-phone h1 { margin: 10px 4px 0; font: 800 42px/0.95 var(--display); letter-spacing: -0.045em; }
+.p-phone .sub { margin: 0 4px; color: var(--text-2); font-size: 15px; }
+.p-phone .p-area { padding: 18px 16px 16px 16px; border-radius: 26px; }
+.p-phone .p-area > .pal { top: -22px; left: auto; right: 14px; width: 70px; height: 70px; }
+.p-phone .p-area h2 { position: static; font-size: 22px; margin-bottom: 2px; }
+.p-phone .p-area .meta { position: static; }
+.p-phone .p-rings figure { font-size: 11px; }
+.p-nav { position: absolute; left: 12px; right: 12px; bottom: 18px; height: 70px; border-radius: 26px; background: var(--surface); display: flex; justify-content: space-around; align-items: center; z-index: 10; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6); }
+.p-nav a { display: grid; justify-items: center; font-size: 11.5px; font-weight: 700; color: var(--text-3); text-decoration: none; }
+.p-nav a svg { width: 36px; height: 36px; }
+.p-nav a.on { color: var(--text); }
+.p-studio { display: grid; gap: 14px; }
+.p-studio .stage { min-height: 240px; background: var(--raised); }
+.p-studio .stage svg { width: 200px; height: 200px; }
+.p-studio pre { margin: 0; padding: 12px; border-radius: 12px; background: var(--canvas); color: var(--text-2); font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; max-height: 180px; overflow: auto; }
+.p-swatch { width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; padding: 0; }
+.p-swatch[aria-pressed="true"] { border-color: var(--text); }
+.p-moment { background: var(--surface); }
+.p-moment .crew { position: absolute; left: 0; right: 0; top: 76px; display: flex; justify-content: center; gap: 18px; }
+.p-moment .crew svg { width: min(110px, 26vw); height: min(110px, 26vw); }
+@media (max-width: 500px) { .p-moment .crew { gap: 6px; } }
+.p-moment.play .crew svg { animation: palhop 700ms var(--bounce) 3 both; animation-delay: calc(var(--i) * 120ms); }
+.p-moment .say b { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; color: var(--text); }
+.p-moment .say small { background: var(--celebrate); color: var(--on-celebrate); }
+.p-moment .confetti { position: absolute; inset: 0; pointer-events: none; }
+.p-moment .confetti svg { position: absolute; width: 26px; height: 26px; opacity: 0; }
+.p-moment.play .confetti svg { animation: fall 1600ms var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+@keyframes fall { 0% { opacity: 0; transform: translateY(-60px) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0.9; transform: translateY(var(--dy)) rotate(var(--r)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .splash, .p-moment .confetti svg { opacity: 1 !important; }
+  .g-moment .bloom { opacity: 0.35 !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-4%" y="-8%" width="108%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.11" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint-edge" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.09" numOctaves="3" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="impasto" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.07" numOctaves="4" seed="8" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="3" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="40"/></feDiffuseLighting>
+    </filter>
+    <filter id="dino-paint" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.14" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.11 0.035" numOctaves="3" seed="4" result="n2"/>
+      <feDiffuseLighting in="n2" surfaceScale="2.4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+      <feComposite in="l" in2="d" operator="in" result="lt"/>
+      <feBlend in="lt" in2="d" mode="soft-light"/>
+    </filter>
+    <filter id="puff" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="5" specularConstant="0.75" specularExponent="18" lighting-color="#ffffff" result="s"><fePointLight x="40" y="-10" z="160"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.45" k4="0"/>
+    </filter>
+    <filter id="fluff" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="5" result="n2"/>
+      <feColorMatrix in="n2" type="saturate" values="0" result="g"/>
+      <feComposite in="g" in2="d" operator="in" result="gt"/>
+      <feBlend in="gt" in2="d" mode="soft-light"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="bar">
+  <p class="wordmark">Done<i>.</i></p>
+  <small>Design concepts, 24 Nov 2026. All numbers and names are example data.</small>
+  <div class="tabs" role="tablist" aria-label="Concepts">
+    <button role="tab" id="t-meadow" aria-controls="c-meadow" aria-selected="true" data-tab="meadow">Meadow</button>
+    <button role="tab" id="t-glasshouse" aria-controls="c-glasshouse" aria-selected="false" data-tab="glasshouse" tabindex="-1">Glasshouse</button>
+    <button role="tab" id="t-pals" aria-controls="c-pals" aria-selected="false" data-tab="pals" tabindex="-1">Pocket Pals</button>
+  </div>
+  <div class="modes" role="group" aria-label="Appearance">
+    <button data-mode="dark" aria-pressed="true">Dark</button>
+    <button data-mode="light" aria-pressed="false">Light</button>
+  </div>
+</header>
+
+<main>
+  <section class="concept active" id="c-meadow" data-c="meadow" role="tabpanel" aria-labelledby="t-meadow">
+    <div class="intro">
+      <div>
+        <h2>Meadow</h2>
+        <p><strong>Your day is a painted landscape: the sun crosses the sky as the hours pass, and the dino lives in the grass at the edge of it.</strong> Everything else stays calm and paper-like, so the painting and the gold sun carry the warmth while the lists stay quiet and easy to scan.</p>
+        <div class="refs"><span>Ardia: impasto hills, sun, grain, torn paint edges</span><span>Done. logo: green and gold</span></div>
+      </div>
+      <div class="palette" data-palette="meadow"></div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>Mac, Today</h3><p>1280 × 800. The sun's position is the time of day.</p></div>
+      <div class="frame" data-w="1280" data-h="800" data-mock="meadow-mac"></div>
+    </div>
+    <div class="block duo">
+      <div>
+        <div class="block-head"><h3>Android, Today</h3></div>
+        <div class="frame phone-wrap" data-w="412" data-h="866" data-mock="meadow-phone"></div>
+      </div>
+      <div class="mascot-panel" data-mascot="meadow">
+        <div class="block-head"><h3>Mascot: the painted dino</h3><p>Layered SVG, painted by a filter</p></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>DOOOONE!</h3><p>Shown when the day is cleared or a streak milestone lands.</p></div>
+      <div class="moment m-moment" data-moment="meadow"></div>
+    </div>
+    <div class="block">
+      <div class="details">
+        <div><h4>Type</h4><p>Caprasimo for the wordmark, greetings, card titles and big numbers: a soft, heavy serif that reads like sign paint and keeps the round, friendly feel of the logo. Figtree for everything else. Fallbacks: Cooper Black, Georgia, serif; system-ui.</p></div>
+        <div><h4>Texture and illustration</h4><p>Nothing is a bitmap. Hills are SVG paths pushed through <code>feTurbulence</code> + <code>feDisplacementMap</code> for wobbly paint edges, an <code>feDiffuseLighting</code> layer adds brush relief, and the grass is a seeded canvas of short strokes. Cards, nav highlights and timeline marks get a mild version of the same edge filter. Text is never filtered.</p></div>
+        <div><h4>Mascot</h4><p>The brand dino rebuilt as layered SVG (tail, spikes, body, belly, head, eyes, arms, accessories), rendered through a paint filter so it matches the landscape. States are CSS transforms on the layers: breathing, hop, head tilt, droop. Per-area accessories: cap for study, glasses for work, sweatband for habits.</p></div>
+        <div><h4>Themes and packs</h4><p>Presets repaint the scene: Forest keeps green hills; Ocean turns them into dunes and sea; Dusk becomes a violet evening. Custom accents only touch <code>accent.*</code>; habit colors and the gold sun stay fixed. A mascot pack replaces the dino in the grass; packs can ship a <code>scene.json</code> to restyle the hills.</p></div>
+        <div><h4>Motion</h4><ul><li>The sun moves once a minute, so the header is always a clock.</li><li>Logging paints the ring stroke from where you tapped.</li><li>Grass sways only during a celebration.</li><li>Reduced motion: still painting, still dino, a short message.</li></ul></div>
+        <div><h4>Risks</h4><ul><li>SVG filters are expensive on big areas; prerender the scene to a bitmap per theme and size.</li><li>Light mode can drift into the generic cream-and-serif look; keep the paper sage, not beige.</li><li>Painted edges near small text reduce legibility; keep edges on containers only.</li><li>React Native needs Skia to repeat the filters on Android.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept" id="c-glasshouse" data-c="glasshouse" role="tabpanel" aria-labelledby="t-glasshouse" hidden>
+    <div class="intro">
+      <div>
+        <h2>Glasshouse</h2>
+        <p><strong>Smoked glass panels float over a soft, out-of-focus painting of leaves, like a greenhouse seen through fogged windows.</strong> One pastel mint card holds the day's main number, everything else is quiet glass, and the dino peeks out from behind panels instead of standing on top of them.</p>
+        <div class="refs"><span>desdivj: menu-bar AI panel over blurred bamboo</span><span>desdivj: dark dashboard, one pastel hero card, bubble chart, table-to-cards morph</span></div>
+      </div>
+      <div class="palette" data-palette="glasshouse"></div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>Mac, Today</h3><p>1280 × 800, with the menu bar.</p></div>
+      <div class="frame" data-w="1280" data-h="800" data-mock="glasshouse-mac"></div>
+    </div>
+    <div class="block duo">
+      <div>
+        <div class="block-head"><h3>Android, Today</h3></div>
+        <div class="frame phone-wrap" data-w="412" data-h="866" data-mock="glasshouse-phone"></div>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="mascot-panel" data-mascot="glasshouse">
+          <div class="block-head"><h3>Mascot: the soft dino</h3><p>Same layers, lit with a specular filter</p></div>
+        </div>
+        <div class="mascot-panel">
+          <div class="block-head"><h3>Menu bar panel</h3><p>Quick capture from the Mac menu bar</p></div>
+          <div class="stage" data-mock="glasshouse-pop" style="min-height:300px;padding:20px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>DOOOONE!</h3><p>The glass blooms mint and the dino pops up from behind it.</p></div>
+      <div class="moment g-moment" data-moment="glasshouse"></div>
+    </div>
+    <div class="block">
+      <div class="details">
+        <div><h4>Type</h4><p>Fredoka for the wordmark and numbers only, so the logo's roundness shows up where the eye lands. Onest for all UI text: calm, slightly geometric, good tabular figures. Fallbacks: ui-rounded, system-ui, -apple-system.</p></div>
+        <div><h4>Texture and illustration</h4><p>The backdrop is a canvas painting of leaf blades and stems in a few greens, drawn in two depth layers with <code>ctx.filter = blur()</code>. Panels use <code>backdrop-filter</code> at 80 to 82% opacity, so text contrast is checked against the lightest and darkest backdrop the painting can produce. No photos.</p></div>
+        <div><h4>Mascot</h4><p>The same layered dino, lit with an <code>feSpecularLighting</code> filter so it looks soft and slightly 3D. It sits behind glass and peeks over edges; when the assistant works, a mint glow pulses under the card it is working on (the "curious" state).</p></div>
+        <div><h4>Themes and packs</h4><p>The backdrop painting is generated from the theme hue, so any accent gives a matching greenhouse. Packs can swap the leaf generator for their own scene (sea glass, desert, night). The hero card uses a pastel of the accent, checked against its text.</p></div>
+        <div><h4>Motion</h4><ul><li>View switches morph with blur and a small lift, like the table-to-cards switch in the reference.</li><li>Logging inflates the habit's bubble.</li><li>The AI glow breathes only while work is running.</li><li>Reduced motion: instant swaps, no glow animation.</li></ul></div>
+        <div><h4>Risks</h4><ul><li><code>backdrop-filter</code> costs battery on a window open all day; fall back to solid panels on battery or when the window is in the background.</li><li>Glass over a busy painting can hurt contrast; keep panel opacity at 80% or more.</li><li>Closest to current trends, so it can look like many other apps; the dino and the mint hero card must carry the identity.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept" id="c-pals" data-c="pals" role="tabpanel" aria-labelledby="t-pals" hidden>
+    <div class="intro">
+      <div>
+        <h2>Pocket Pals</h2>
+        <p><strong>Each area of your life has its own small character: a dino for habits, a book for study, a mug for work, each defined as one outline plus two eyes.</strong> Big color blocks per area and chunky type make this the bold option, and because a pal is just a path and an eye position, anyone can draw their own.</p>
+        <div class="refs"><span>open-bot-avatar: one path + eyes, states, fluffy coat</span><span>Done. brief: a mascot per area</span></div>
+      </div>
+      <div class="palette" data-palette="pals"></div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>Mac, Today</h3><p>1280 × 800. The nav icons are the pals.</p></div>
+      <div class="frame" data-w="1280" data-h="800" data-mock="pals-mac"></div>
+    </div>
+    <div class="block duo">
+      <div>
+        <div class="block-head"><h3>Android, Today</h3></div>
+        <div class="frame phone-wrap" data-w="412" data-h="866" data-mock="pals-phone"></div>
+      </div>
+      <div class="mascot-panel p-studio" data-mascot="pals">
+        <div class="block-head"><h3>Pal studio</h3><p>Pick a shape, a color, a coat. The eyes follow your pointer.</p></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>DOOOONE!</h3><p>The whole crew jumps, and the confetti is made of tiny pals.</p></div>
+      <div class="moment p-moment" data-moment="pals"></div>
+    </div>
+    <div class="block">
+      <div class="details">
+        <div><h4>Type</h4><p>Bricolage Grotesque at heavy weights for headlines and numbers, with tight tracking for a poster feel. Atkinson Hyperlegible Next for body text, chosen for legibility at small sizes on the phone. Fallbacks: Arial Rounded MT Bold, system-ui.</p></div>
+        <div><h4>Texture and illustration</h4><p>Flat color blocks, no painting. The only texture is the optional fluffy coat on a pal: an <code>feTurbulence</code> displacement on the outline plus a fine grain, the same idea as the reference's fur material, done with an SVG filter.</p></div>
+        <div><h4>Mascot</h4><p>A pal is a small JSON file: <code>body.path</code> in a 0 to 100 box and <code>eyes</code> (x, y, spacing, scale). The renderer adds volume by stacking the outline, draws pill eyes that blink and follow the pointer, and switches to happy arcs for done. This is the same contract as open-bot-avatar (MIT), which could be used directly.</p></div>
+        <div><h4>Themes and packs</h4><p>Area colors are theme roles (<code>area.habits</code>, <code>area.study</code>, <code>area.work</code>), so a theme recolors the blocks and their pals together. A mascot pack is a folder of pal JSON files, small enough to share as text or a link. The brand dino stays as the default habits pal, and the full painted dino still appears for DOOOONE!.</p></div>
+        <div><h4>Motion</h4><ul><li>Pals bob when idle, rock while the assistant works, hop when done.</li><li>Eyes follow the pointer on the Mac and the touch point on Android.</li><li>Reduced motion: still pals with happy eyes, no confetti fall.</li></ul></div>
+        <div><h4>Risks</h4><ul><li>Furthest from the current brand: the dino becomes a silhouette, so it needs the painted dino at key moments.</li><li>Three loud blocks can feel busy for an app open all day; the dark theme keeps them as the only bright areas.</li><li>User-made pals need validation (eyes inside the body, path in bounds), as the reference does.</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const PALETTES = JSON.parse(document.getElementById("palettes").textContent);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const params = new URLSearchParams(location.search);
+  const state = { tab: params.get("c") || "meadow", mode: params.get("mode") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") };
+
+  const DATA = {
+    day: "Tuesday, 24 November",
+    timeline: [
+      { t: "08:00", e: "08:30", h: 8, d: 0.5, short: "Routine", title: "Morning routine", sub: "Water, stretch, plan", src: "habits", c: "meals", done: true },
+      { t: "09:30", e: "10:30", h: 9.5, d: 1, short: "Cálculo II", title: "Cálculo II lecture", sub: "Room B-204", src: "class", c: "sleep", done: true },
+      { t: "11:00", e: "12:30", h: 11, d: 1.5, short: "Integration by parts", title: "Study: integration by parts", sub: "For Exam 2", src: "study", c: "study", next: true },
+      { t: "14:00", e: "15:00", h: 14, d: 1, short: "PR #128 review", title: "Review PR #128", sub: "feat: offline habit sync", src: "work", c: "water" },
+      { t: "16:30", e: "17:30", h: 16.5, d: 1, short: "Gym", title: "Gym: legs", sub: "Squat, RDL, lunges", src: "move", c: "move" },
+      { t: "20:00", e: "20:30", h: 20, d: 0.5, short: "Flashcards", title: "Flashcards", sub: "22 due", src: "study", c: "study" },
+    ],
+    habits: [
+      { id: "water", label: "Water", val: "1.25 L", goal: "2 L", p: 0.62 },
+      { id: "sleep", label: "Sleep", val: "7 h 10", goal: "8 h", p: 0.9 },
+      { id: "meals", label: "Meals", val: "2", goal: "3 meals", p: 0.67 },
+      { id: "move", label: "Move", val: "20 min", goal: "45 min", p: 0.44 },
+      { id: "study", label: "Study", val: "50 min", goal: "2 h", p: 0.42 },
+    ],
+    exam: { course: "Cálculo II", name: "Exam 2: integrals", when: "Thu 26 Nov, 08:00", days: 2, ready: 14, total: 22, topics: [["Integration by parts", "ready"], ["Trig substitution", "6 cards left"], ["Partial fractions", "not started"]] },
+    ai: { title: "Move flashcards to 19:00?", body: "Gym ran 40 minutes long the last two Tuesdays. 19:00 keeps them before dinner." },
+    inbox: [
+      { src: "GH", from: "GitHub", kind: "Review requested", title: "feat: offline habit sync", ref: "#128", when: "9 min", c: "var(--water)" },
+      { src: "JI", from: "Jira", kind: "Due today", title: "Fix login redirect loop", ref: "ABC-142", when: "Today", c: "var(--meals)" },
+      { src: "GL", from: "GitLab", kind: "Mention", title: "Can you check the migration?", ref: "!57", when: "1 h", c: "var(--sleep)" },
+    ],
+  };
+
+  const varMap = {
+    "bg.canvas": "--canvas", "bg.surface": "--surface", "bg.raised": "--raised",
+    "text.primary": "--text", "text.secondary": "--text-2", "text.muted": "--text-3",
+    "accent.fill": "--accent", "text.on-accent": "--on-accent", "accent.text": "--accent-text",
+    "accent.celebrate": "--celebrate", "text.on-celebrate": "--on-celebrate",
+    "habit.water": "--water", "habit.sleep": "--sleep", "habit.meals": "--meals", "habit.move": "--move", "habit.study": "--study",
+    "hero.bg": "--hero-bg", "hero.text": "--hero-text", "hero.muted": "--hero-muted",
+    "area.habits": "--area-habits", "area.habits.text": "--area-habits-text", "area.study": "--area-study", "area.study.text": "--area-study-text", "area.work": "--area-work", "area.work.text": "--area-work-text",
+  };
+
+  function lum(hex) {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  }
+  function hexMix(a, b, t) {
+    const ch = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+    return "#" + [0, 1, 2].map((i) => Math.round(ch(a, i) * (1 - t) + ch(b, i) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function applyPalette(section) {
+    const p = PALETTES[section.dataset.c][state.mode];
+    for (const [k, v] of Object.entries(p)) if (varMap[k]) section.style.setProperty(varMap[k], v);
+    if (section.classList.contains("active")) {
+      for (const [k, v] of Object.entries(p)) if (varMap[k]) document.body.style.setProperty(varMap[k], v);
+      document.querySelector(".bar").style.setProperty("--canvas", p["bg.canvas"]);
+    }
+  }
+
+  function renderPalette(el) {
+    const id = el.dataset.palette;
+    const roles = [
+      ["bg.canvas", "canvas"], ["bg.surface", "surface"], ["bg.raised", "raised"], ["text.primary", "text"], ["text.secondary", "text 2"], ["text.muted", "muted"],
+      ["accent.fill", "accent"], ["accent.celebrate", "celebrate"], ["habit.water", "water"], ["habit.sleep", "sleep"], ["habit.meals", "meals"], ["habit.move", "move"], ["habit.study", "study"],
+    ];
+    const extra = id === "glasshouse" ? [["hero.bg", "hero"]] : id === "pals" ? [["area.habits", "habits"], ["area.study", "study area"], ["area.work", "work area"]] : [];
+    const html = ["dark", "light"].map((mode) => {
+      const p = PALETTES[id][mode];
+      const cells = roles.concat(extra).map(([k, label]) => {
+        const v = p[k];
+        const isText = k.startsWith("text.");
+        const bg = isText ? p["bg.surface"] : v;
+        const fg = isText ? v : (ratio(v, "#000000") > ratio(v, "#ffffff") ? "#111111" : "#ffffff");
+        const note = isText ? `${ratio(v, p["bg.surface"]).toFixed(1)}:1` : k === "accent.fill" ? `text ${ratio(p["text.on-accent"], v).toFixed(1)}:1` : k.startsWith("habit.") ? `${ratio(v, p["bg.surface"]).toFixed(1)}:1` : "";
+        return `<div class="sw" style="background:${bg};color:${fg}" title="${k} ${v}"><b>${label}</b><span>${v}${note ? "<br>" + note : ""}</span></div>`;
+      }).join("");
+      return `<h3>${mode === "dark" ? "Dark" : "Light"}</h3><div class="swatches">${cells}</div>`;
+    }).join("");
+    el.innerHTML = html;
+  }
+
+  function spike(x, y, a, s) {
+    return `<path d="M${-s} 0C${-s} ${-s * 1.5} ${-s * 0.35} ${-s * 2.15} ${s * 0.25} ${-s * 2.1}C${s * 0.95} ${-s * 2} ${s} ${-s * 1.1} ${s} 0Z" transform="translate(${x} ${y}) rotate(${a})"/>`;
+  }
+
+  function dino({ cls = "", filter = "", acc = "", label = "Done dino" } = {}) {
+    const spikes = [[92, 26, -22, 12], [74, 38, -50, 12], [64, 62, -78, 11.5], [60, 90, -90, 11], [60, 118, -98, 10.5], [62, 144, -112, 9.5], [44, 158, -140, 8.5], [26, 167, -155, 7]].map((s) => spike(...s)).join("");
+    const accessories = {
+      cap: `<g class="acc"><path d="M78 26 L118 12 L156 28 L116 42Z" fill="#1d2433"/><path d="M96 30 L96 40 C108 46 126 46 136 40 L136 30 L116 38Z" fill="#273047"/><path d="M150 30 L152 52" stroke="var(--dino-spike)" stroke-width="3" stroke-linecap="round"/><circle cx="152" cy="54" r="4" fill="var(--dino-spike)"/></g>`,
+      glasses: `<g class="acc" fill="none" stroke="#1d2433" stroke-width="4"><circle cx="108" cy="48" r="11"/><circle cx="136" cy="44" r="10"/><path d="M119 47 L126 45 M97 50 L84 54"/></g>`,
+      band: `<g class="acc"><path d="M74 44 C96 30 130 26 152 30 L154 40 C130 36 98 40 76 54Z" fill="var(--move)"/><path d="M80 47 L150 33" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.5"/></g>`,
+    };
+    return `<svg class="dino ${cls}" viewBox="0 0 220 220" role="img" aria-label="${label}">
+<g class="whole" ${filter ? `filter="url(#${filter})"` : ""}>
+<ellipse cx="108" cy="208" rx="62" ry="7" fill="#000" opacity=".18"/>
+<g class="tail-g"><path d="M74 146 C48 148 24 160 8 180 C34 186 62 182 86 172Z" fill="var(--dino-body)"/></g>
+<g class="spikes" fill="var(--dino-spike)">${spikes}</g>
+<g class="body-g">
+<path d="M62 124 C60 86 84 70 112 72 C142 74 160 100 158 140 C156 182 136 202 108 202 C80 202 64 170 62 124Z" fill="var(--dino-body)"/>
+<ellipse cx="86" cy="198" rx="19" ry="11" fill="var(--dino-body)"/><ellipse cx="132" cy="199" rx="19" ry="10" fill="var(--dino-body)"/>
+<g fill="#f6f4ea"><ellipse cx="76" cy="205" rx="4.5" ry="3.5"/><ellipse cx="86" cy="206" rx="4.5" ry="3.5"/><ellipse cx="96" cy="205" rx="4.5" ry="3.5"/><ellipse cx="124" cy="206" rx="4.5" ry="3.5"/><ellipse cx="134" cy="207" rx="4.5" ry="3.5"/><ellipse cx="144" cy="206" rx="4.5" ry="3.5"/></g>
+<path d="M94 98 C114 90 142 102 144 136 C146 176 130 196 110 196 C92 196 84 172 84 140 C84 118 86 104 94 98Z" fill="var(--dino-belly)"/>
+<g fill="var(--dino-spot)"><circle cx="72" cy="118" r="7"/><circle cx="76" cy="146" r="5"/><circle cx="70" cy="96" r="4"/></g>
+<path d="M96 128 C102 138 114 140 122 132" stroke="var(--dino-shade)" stroke-width="13" stroke-linecap="round" fill="none"/>
+</g>
+<g class="head-g">
+<path d="M70 58 C70 30 92 16 116 18 C138 20 146 30 154 38 C176 38 198 50 198 66 C198 86 176 96 150 96 C126 98 104 98 90 92 C76 86 70 74 70 58Z" fill="var(--dino-body)"/>
+<path d="M98 78 C120 88 162 90 192 74 C190 88 172 98 148 99 C124 100 106 94 98 78Z" fill="var(--dino-belly)"/>
+<g fill="var(--dino-spot)"><circle cx="84" cy="50" r="6"/><circle cx="96" cy="32" r="4"/><circle cx="80" cy="70" r="4"/></g>
+<g class="eyes-happy" fill="none" stroke="var(--dino-ink)" stroke-width="4.5" stroke-linecap="round"><path d="M100 50 Q109 40 118 50"/><path d="M128 46 Q136 37 144 46"/></g>
+<g class="eyes-open" fill="var(--dino-ink)"><ellipse class="lid" cx="109" cy="47" rx="5" ry="6.5"/><ellipse class="lid" cx="137" cy="43" rx="4.6" ry="6"/><circle cx="111" cy="45" r="1.8" fill="#fff"/><circle cx="139" cy="41" r="1.6" fill="#fff"/></g>
+<g class="eyes-sleep" fill="none" stroke="var(--dino-ink)" stroke-width="4" stroke-linecap="round"><path d="M101 49 Q109 53 117 49"/><path d="M129 45 Q136 49 143 45"/></g>
+<ellipse cx="184" cy="56" rx="3" ry="2.4" fill="var(--dino-ink)"/>
+<path d="M116 72 Q150 90 186 70" stroke="var(--dino-ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+${acc ? accessories[acc] : ""}
+</g>
+<g class="arm-up"><path d="M136 122 C154 120 168 114 178 106" stroke="var(--dino-body)" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="182" cy="102" r="12.5" fill="var(--dino-body)"/><path d="M176 98 Q182 94 188 98 M175 105 Q181 102 187 106" stroke="var(--dino-ink)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/></g>
+<g class="bang" fill="var(--dino-spike)"><rect x="186" y="18" width="7" height="22" rx="3.5" transform="rotate(18 189 29)"/><rect x="198" y="40" width="7" height="18" rx="3.5" transform="rotate(52 201 49)"/></g>
+<g class="bang-n" fill="var(--dino-spike)"><rect x="186" y="8" width="8" height="24" rx="4"/><circle cx="190" cy="40" r="4.5"/></g>
+<g class="dots" fill="var(--dino-spike)"><circle cx="178" cy="22" r="4.5"/><circle cx="192" cy="22" r="4.5"/><circle cx="206" cy="22" r="4.5"/></g>
+<g class="zz" fill="var(--dino-spike)" font-family="Fredoka, sans-serif" font-weight="700"><text x="168" y="30" font-size="20">z</text><text x="186" y="14" font-size="14">z</text></g>
+</g></svg>`;
+  }
+  const dinoColors = { "--dino-body": "#2fae7f", "--dino-shade": "#25946a", "--dino-belly": "#c3f1d2", "--dino-spike": "#ffbb2c", "--dino-spot": "#1f8a62", "--dino-ink": "#0b2a1f" };
+  const dinoStyle = (o = {}) => Object.entries({ ...dinoColors, ...o }).map(([k, v]) => `${k}:${v}`).join(";");
+
+  function ring(p, color, size, w, { track = "color-mix(in srgb, var(--text) 13%, transparent)", filter = "", label = "" } = {}) {
+    const r = (size - w) / 2;
+    const c = 2 * Math.PI * r;
+    return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${track}" stroke-width="${w}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})" ${filter ? `filter="url(#${filter})"` : ""}/></svg>`;
+  }
+
+  const tag = (pos) => `<span class="mock-tag" style="${pos}">Example data</span>`;
+
+  function sceneSVG(w, h, t, id, a0 = 0.42, a1 = 0.98) {
+    const P0 = [w * a0, h * 0.8], P1 = [w * (a0 + a1) / 2, -h * 0.1], P2 = [w * a1, h * 0.8];
+    const at = (k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t ** 2 * P2[k];
+    const sunX = at(0), sunY = at(1);
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky-a)"/><stop offset="1" stop-color="var(--sky-b)"/></linearGradient>
+<radialGradient id="glow-${id}"><stop offset="0" stop-color="var(--sun)" stop-opacity=".55"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient></defs>
+<rect width="${w}" height="${h}" fill="url(#sky-${id})"/>
+<circle cx="${sunX}" cy="${sunY}" r="${h * 0.42}" fill="url(#glow-${id})"/>
+<path d="M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}" fill="none" stroke="var(--sun)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g filter="url(#paint-edge)">
+<circle cx="${sunX}" cy="${sunY}" r="${Math.max(14, h * 0.085)}" fill="var(--sun)"/>
+<path d="M-20 ${h * 0.62} C${w * 0.12} ${h * 0.3} ${w * 0.26} ${h * 0.34} ${w * 0.4} ${h * 0.6} L${w * 0.4} ${h} L-20 ${h}Z" fill="var(--hill-far)"/>
+<path d="M${w * 0.3} ${h * 0.7} C${w * 0.5} ${h * 0.48} ${w * 0.62} ${h * 0.5} ${w * 0.74} ${h * 0.66} L${w * 0.74} ${h} L${w * 0.3} ${h}Z" fill="var(--hill-mid)"/>
+<path d="M${w * 0.58} ${h * 0.74} C${w * 0.76} ${h * 0.5} ${w * 0.9} ${h * 0.4} ${w + 20} ${h * 0.46} L${w + 20} ${h} L${w * 0.58} ${h}Z" fill="var(--hill-near)"/>
+<rect x="-20" y="${h * 0.74}" width="${w + 40}" height="${h * 0.3}" fill="var(--field)"/>
+</g>
+<rect width="${w}" height="${h}" filter="url(#impasto)" opacity=".42" style="mix-blend-mode:overlay"/>
+</svg>`;
+  }
+
+  function paintGrass(canvas) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth || 600;
+    const H = canvas.clientHeight || 80;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+    const r = rng(Number(canvas.dataset.seed || 7));
+    const light = state.mode === "light";
+    const greens = light ? ["#6f9a45", "#80aa50", "#8fb65a", "#5e8a3c", "#a3c46a", "#4f7d36"] : ["#1f3d28", "#27492f", "#2f5735", "#376440", "#1a3322", "#44724a"];
+    const n = Math.floor((W * H) / 9);
+    for (let i = 0; i < n; i++) {
+      const y = H * (0.05 + Math.pow(r(), 0.65) * 1.0);
+      const depth = y / H;
+      const x = r() * W;
+      const len = 4 + depth * 16 * (0.6 + r() * 0.8);
+      ctx.strokeStyle = greens[Math.floor(r() * greens.length)];
+      ctx.lineWidth = 1 + depth * 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + (r() - 0.5) * 6, y - len * 0.6, x + (r() - 0.4) * 8, y - len);
+      ctx.stroke();
+    }
+    const flowers = light ? ["#f6b632", "#ffffff", "#b9a6ee", "#f19bb0"] : ["#f6b632", "#e8e2cf", "#9a8bd6", "#d98aa0"];
+    for (let i = 0; i < W / 14; i++) {
+      const y = H * (0.3 + r() * 0.7);
+      ctx.fillStyle = flowers[Math.floor(r() * flowers.length)];
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.ellipse(r() * W, y, 1.6 + (y / H) * 2, 3 + (y / H) * 4, (r() - 0.5) * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function paintLeaves(canvas) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth || 800;
+    const H = canvas.clientHeight || 600;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    const light = state.mode === "light";
+    const r = rng(Number(canvas.dataset.seed || 3));
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    if (light) { g.addColorStop(0, "#eef3ee"); g.addColorStop(1, "#cfdcd3"); } else { g.addColorStop(0, "#14241c"); g.addColorStop(1, "#07100c"); }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    const tones = light ? ["#8fae98", "#6f9580", "#a9c2b0", "#5d8470", "#b9cfbf"] : ["#2b5a40", "#3a6b4f", "#4a7a5b", "#21452f", "#557f62"];
+    const layers = light ? [[26, 0.55, 1.3], [10, 0.8, 1], [3, 0.9, 0.8]] : [[24, 0.75, 1.3], [9, 0.85, 1], [3, 0.7, 0.8]];
+    for (const [blur, alpha, scale] of layers) {
+      ctx.filter = `blur(${blur}px)`;
+      ctx.globalAlpha = alpha;
+      const stems = 3 + Math.floor(r() * 3);
+      for (let s = 0; s < stems; s++) {
+        let x = r() * W;
+        const lean = (r() - 0.5) * 0.5;
+        ctx.strokeStyle = tones[Math.floor(r() * tones.length)];
+        ctx.lineWidth = 3 * scale;
+        ctx.beginPath();
+        ctx.moveTo(x, H + 20);
+        ctx.quadraticCurveTo(x + lean * H * 0.5, H * 0.5, x + lean * H, -20);
+        ctx.stroke();
+        const leaves = 7 + Math.floor(r() * 6);
+        for (let l = 0; l < leaves; l++) {
+          const t = r();
+          const px = x + lean * H * t;
+          const py = H - t * (H + 40);
+          const len = (60 + r() * 120) * scale;
+          const wid = (8 + r() * 10) * scale;
+          const ang = (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.9) + lean;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(ang);
+          ctx.fillStyle = tones[Math.floor(r() * tones.length)];
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(len * 0.45, -wid, len, 0);
+          ctx.quadraticCurveTo(len * 0.45, wid * 0.7, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+    ctx.filter = "none";
+    ctx.globalAlpha = 1;
+  }
+
+  const srcLabel = { habits: "Habits", class: "Class", study: "Study", work: "Work", move: "Gym" };
+
+  function meadowMac() {
+    const tl = DATA.timeline.map((b, i) => `${i === 2 ? `<li class="m-now" aria-hidden="true"><span>10:40</span><span></span></li>` : ""}<li class="${b.done ? "done" : ""} ${b.next ? "next" : ""}"><time>${b.t}</time><span class="stroke" style="background:var(--${b.c})"></span><span><b>${b.title}</b><small>${b.sub} · ${b.t}–${b.e}</small></span></li>`).join("");
+    const habits = DATA.habits.map((h) => `<div class="m-habit">${ring(h.p, `var(--${h.id})`, 40, 6, { filter: "rough", label: `${h.label} ${Math.round(h.p * 100)}%` })}<b>${h.label}</b><span>${h.val} / ${h.goal}</span></div>`).join("");
+    const inbox = DATA.inbox.map((x) => `<li><span class="src" style="color:${x.c}">${x.src}</span><span><b>${x.title}</b><small>${x.kind} · ${x.ref}</small></span><time>${x.when}</time></li>`).join("");
+    return `<div class="mac m-mac">${tag("top:14px;right:14px")}
+<div class="lights"><i></i><i></i><i></i></div>
+<aside class="m-side"><p class="m-word">Done<i>.</i></p>
+<nav class="m-nav"><a class="on" href="#"><i></i>Today</a><a href="#"><i></i>Calendar</a><a href="#"><i></i>Habits</a><a href="#"><i></i>Study</a><a href="#"><i></i>Work</a><a href="#"><i></i>Notes</a><a href="#"><i></i>Weekly review</a></nav>
+<div class="foot"><span>Quick capture <kbd>⌥ Space</kbd></span><span>Log water <kbd>⌘⇧W</kbd></span></div></aside>
+<section class="m-main"><div class="m-hero"><div class="m-paint">${sceneSVG(1052, 236, 0.31, "mm")}<canvas data-grass data-seed="11" style="height:70px"></canvas></div>
+<div class="m-greet"><h1>Good morning<i>.</i></h1><p>${DATA.day} · 3 blocks and 3 habits left</p></div>
+${dino({ cls: "is-idle", filter: "dino-paint" }).replace("<svg", `<svg style="${dinoStyle()}"`)}</div>
+<div class="m-grid">
+<div class="m-col"><div class="m-card"><h3>Today's path</h3><ul class="m-tl">${tl}</ul></div></div>
+<div class="m-col"><div class="m-card"><h3>Habits</h3><div class="m-habits">${habits}</div></div>
+<div class="m-card m-exam"><h3>${DATA.exam.course}: ${DATA.exam.name.split(": ")[1]}</h3><div class="count"><b>2 days</b><span style="color:var(--text-2)">until ${DATA.exam.when}</span></div><div class="m-bar"><i></i></div><p>${DATA.exam.ready} of ${DATA.exam.total} flashcards ready</p></div></div>
+<div class="m-col"><div class="m-card m-ai"><span class="ai-mark">✦ Suggested</span><b class="title">${DATA.ai.title}</b><p>${DATA.ai.body}</p><div class="row"><button class="m-btn primary">Move</button><button class="m-btn">Change</button><button class="m-btn quiet">Skip</button></div></div>
+<div class="m-card"><h3>Work inbox</h3><ul class="m-inbox">${inbox}</ul></div></div>
+</div></section></div>`;
+  }
+
+  function meadowPhone() {
+    const rings = DATA.habits.map((h) => `<figure>${ring(h.p, `var(--${h.id})`, 54, 7, { filter: "rough", label: `${h.label} ${Math.round(h.p * 100)}%` })}<figcaption>${h.label}</figcaption></figure>`).join("");
+    return `<div class="phone m-phone"><div class="status"><span>10:40</span><span class="cam"></span><span class="icons"><i></i><i></i><i></i></span></div>
+<div class="m-hero"><div class="m-paint">${sceneSVG(390, 260, 0.31, "mp", 0.62, 1.02)}<canvas data-grass data-seed="5" style="height:64px"></canvas></div>
+<div class="m-greet"><h1>Good morning<i>.</i></h1><p>Tue 24 Nov · 3 habits left</p></div>${dino({ cls: "is-idle", filter: "dino-paint" }).replace("<svg", `<svg style="${dinoStyle()}"`)}</div>
+<div class="scroll">${tag("position:relative;justify-self:end;margin-bottom:-6px")}
+<div class="m-card m-next"><span><small>Next, 11:00 to 12:30</small><b>Study: integration by parts</b></span><button class="m-btn primary">Start</button></div>
+<div class="m-card"><div class="m-rings">${rings}</div></div>
+<div class="m-card m-exam"><h3>Cálculo II, Exam 2</h3><div class="count"><b>2 days</b><span style="color:var(--text-2)">Thu 08:00</span></div><div class="m-bar"><i></i></div><p>14 of 22 flashcards ready</p></div>
+<div class="m-card m-ai"><span class="ai-mark">✦ Suggested</span><b class="title">${DATA.ai.title}</b><div class="row"><button class="m-btn primary">Move</button><button class="m-btn">Change</button><button class="m-btn quiet">Skip</button></div></div>
+</div>
+<button class="m-fab" aria-label="Quick capture">+</button>
+<nav class="m-tabbar"><a class="on" href="#"><i></i>Today</a><a href="#"><i></i>Habits</a><a href="#"><i></i>Study</a><a href="#"><i></i>Work</a><a href="#"><i></i>Chat</a></nav>
+<div class="gesture"></div></div>`;
+  }
+
+  function bubbles(w, h, scale = 1, row = false) {
+    const spots = [[0.3, 0.42, 1.0], [0.68, 0.3, 0.78], [0.74, 0.76, 0.62], [0.36, 0.86, 0.5], [0.1, 0.7, 0.44]];
+    return DATA.habits.map((hb, i) => {
+      const [x, y, k] = spots[i];
+      const d = row ? Math.round(50 + hb.p * 26) : Math.round((44 + hb.p * 70) * k * scale + 20 * scale);
+      return `<div class="g-bubble" style="width:${d}px;height:${d}px;left:${x * w - d / 2}px;top:${y * h - d / 2}px;--b:var(--${hb.id})"><span><b>${Math.round(hb.p * 100)}%</b>${hb.label}</span></div>`;
+    }).join("");
+  }
+
+  function glassMac() {
+    const hours = Array.from({ length: 14 }, (_, i) => `<span>${String(8 + i).padStart(2, "0")}</span>`).join("");
+    const blocks = DATA.timeline.map((b) => `<div class="g-block ${b.done ? "done" : ""}" style="--c:var(--${b.c});left:${((b.h - 8) / 14) * 100}%;--w:${(b.d / 14) * 988 - 4}px"><b>${b.short}</b><span>${b.t}–${b.e}</span></div>`).join("");
+    const rows = DATA.inbox.map((x) => `<div><span class="ic" style="color:${x.c}">${x.src}</span><span><b>${x.title}</b><small>${x.from} · ${x.ref}</small></span><span class="st" style="--c:${x.c}">${x.kind}</span><span class="muted">${x.from === "Jira" ? "Due 18:00" : "Waiting on you"}</span><span class="muted">${x.when}</span></div>`).join("");
+    const cards = DATA.inbox.map((x) => `<div><span class="ic" style="color:${x.c};font-weight:700">${x.src}</span><b>${x.title}</b><span class="muted">${x.kind} · ${x.when}</span></div>`).join("");
+    return `<div class="mac g-mac"><canvas class="g-back" data-leaves data-seed="21"></canvas>${tag("top:38px;right:24px")}
+<div class="lights"><i></i><i></i><i></i></div>
+<div class="g-menubar"><b>Done.</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span class="right"><span class="dn">${dino({ label: "" }).replace("<svg", `<svg width="18" height="18" style="${dinoStyle()}"`)}</span><span>Tue 24 Nov 10:40</span></span></div>
+<aside class="g-side g-glass"><p class="g-word">Done<i>.</i></p>
+<nav class="g-nav"><a class="on" href="#">Today <small>6</small></a><a href="#">Calendar</a><a href="#">Inbox <small>3</small></a></nav>
+<p class="g-group">Areas</p><nav class="g-nav"><a href="#">Habits <small>3 left</small></a><a href="#">Study <small>Exam in 2d</small></a><a href="#">Work <small>3</small></a><a href="#">Gym</a></nav>
+<p class="g-group">Library</p><nav class="g-nav"><a href="#">Notes</a><a href="#">Weekly review</a></nav>
+<div class="me">${dino({ cls: "is-idle", filter: "puff" }).replace("<svg", `<svg style="${dinoStyle()}"`)}<span>Dino is watching your streak: <b style="color:var(--text)">12 days</b></span></div></aside>
+<section class="g-main">
+<div class="g-head"><div><h1>Good morning</h1><p>${DATA.day} · Next block in 20 minutes</p></div><div class="g-seg g-glass"><span class="on">Day</span><span>Week</span></div></div>
+<div class="g-row">${dino({ cls: "is-curious", filter: "puff", label: "Dino peeking" }).replace("<svg", `<svg style="${dinoStyle()}"`)}<div class="g-hero"><div><span class="k">Habits today</span><div class="big">3<small> of 5 on track</small></div><p>Water is the one to watch: 750 ml to go before 18:00.</p><div style="margin-top:18px"><button class="g-btn" style="background:#0f2a20;color:#e9fbf1">Log 250 ml</button></div></div><div class="g-bubbles">${bubbles(260, 170)}</div></div>
+<div class="g-card g-glass g-exam"><h3>${DATA.exam.course}, Exam 2</h3><span class="pill">Thu 08:00</span><div class="num">2<small> days</small></div><p>${DATA.exam.ready} of ${DATA.exam.total} flashcards ready. Trig substitution needs work.</p></div>
+<div class="g-card g-glass g-ai"><span class="ai-mark">✦ Suggested</span><b class="title">${DATA.ai.title}</b><p>${DATA.ai.body}</p><div class="row"><button class="g-btn primary">Move</button><button class="g-btn">Change</button><button class="g-btn" style="background:none">Skip</button></div></div></div>
+<div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0">
+<div class="g-track g-glass"><div class="g-hours">${hours}</div><div class="g-lane">${blocks}<span class="g-nowline" style="left:${((10.67 - 8) / 14) * 100}%"></span></div></div>
+<div class="g-card g-glass g-inbox" data-view="table"><div class="hd"><h3>Work inbox · 3 waiting</h3><div class="g-seg" role="group" aria-label="Inbox view"><span class="on" data-v="table">Table</span><span data-v="cards">Cards</span></div></div>
+<div class="g-table"><div class="th"><span></span><span>Item</span><span>Status</span><span>Next step</span><span>Age</span></div>${rows}</div><div class="g-cards">${cards}</div></div>
+</div></section></div>`;
+  }
+
+  function glassPhone() {
+    const list = DATA.timeline.slice(2, 5).map((b) => `<div><time>${b.t}</time><span><b>${b.title}</b><small>${b.sub}</small></span><span class="dotc" style="--c:var(--${b.c})"></span></div>`).join("");
+    return `<div class="phone g-phone"><canvas class="g-back" data-leaves data-seed="9"></canvas><div class="status"><span>10:40</span><span class="cam"></span><span class="icons"><i></i><i></i><i></i></span></div>
+<div class="scroll"><div class="g-head"><div><h1>Good morning</h1><p>Tue 24 Nov · next in 20 min</p></div>${tag("position:relative")}</div>
+<div class="g-hero"><span class="k">Habits today</span><div class="big">3<small> of 5</small></div><div class="g-bubbles rowed">${bubbles(330, 112, 0.62, true)}</div></div>
+<div class="g-list g-glass">${list}</div>
+<div class="g-card g-glass g-ai"><span class="ai-mark">✦ Suggested</span><b class="title" style="font-size:19px">${DATA.ai.title}</b><div class="row"><button class="g-btn primary">Move</button><button class="g-btn">Change</button></div></div>
+</div><div class="g-dock g-glass"><span class="on">Today</span><span>Habits</span><span>Study</span><span>Work</span></div><div class="gesture"></div></div>`;
+  }
+
+  function glassPop() {
+    return `<canvas class="g-back" data-leaves data-seed="33"></canvas><div class="g-pop g-glass">
+<div style="display:flex;align-items:center;gap:10px">${dino({ cls: "is-curious", filter: "puff" }).replace("<svg", `<svg width="40" height="40" style="${dinoStyle()}"`)}<b>Quick capture</b><span style="margin-left:auto;font-size:12px;color:var(--text-3)">⌥ Space</span></div>
+<div class="comp"><span>Study for the Cálculo exam Thursday, 2 hours</span><div class="chips"><span class="on">Task</span><span>Habit</span><span>Note</span></div></div>
+<div class="done-row"><i>✓</i><span>Added 2 study blocks, Wed 19:00 and Thu 06:30<small>Calendar: College · Undo ⌘Z</small></span></div></div>`;
+  }
+
+  const E = (cx, cy, rx, ry, ccw = false) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 ${ccw ? 0 : 1} ${2 * rx} 0a${rx} ${ry} 0 1 ${ccw ? 0 : 1} ${-2 * rx} 0Z`;
+  const R = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  const PALS = {
+    dino: { version: 1, id: "dino", name: "Dino", body: { path: [R(20, 44, 52, 40, 20), E(60, 38, 21, 17), E(77, 44, 13, 9), E(29, 41, 5.5, 5.5), E(37, 31, 6, 6), E(48, 23.5, 6, 6), "M26 62C16 66 9 74 6 83C15 85 25 82 32 76Z", R(28, 78, 15, 11, 5.5), R(53, 78, 15, 11, 5.5)].join("") }, eyes: { x: 64, y: 37, spacing: 12, scale: 0.9 } },
+    book: { version: 1, id: "book", name: "Book", body: { path: [R(16, 22, 68, 56, 10), R(61, 70, 9, 18, 3)].join("") }, eyes: { x: 50, y: 48, spacing: 18, scale: 1.1 } },
+    mug: { version: 1, id: "mug", name: "Mug", body: { path: [R(20, 30, 48, 52, 12), E(72, 55, 15, 14), E(72, 55, 7, 6, true), E(35, 19, 4, 6), E(50, 15, 4, 6)].join("") }, eyes: { x: 44, y: 52, spacing: 15, scale: 1 } },
+    sprout: { version: 1, id: "sprout", name: "Sprout", body: { path: [R(28, 56, 44, 32, 9), R(23, 50, 54, 12, 6), R(47.5, 28, 5, 26, 2.5), E(37, 28, 13, 7.5), E(63, 23, 13, 7.5)].join("") }, eyes: { x: 50, y: 72, spacing: 14, scale: 0.9 } },
+    cloud: { version: 1, id: "cloud", name: "Cloud", body: { path: [E(50, 58, 32, 20), E(32, 52, 16, 15), E(55, 41, 20, 18), E(71, 55, 16, 14)].join("") }, eyes: { x: 50, y: 55, spacing: 16, scale: 1 } },
+  };
+  let palId = 0;
+  function pal(def, { color = "#ffcc4d", mood = "neutral", fluffy = false, cls = "", label } = {}) {
+    const id = `pal${palId++}`;
+    const shade = hexMix(color, "#000000", 0.32);
+    const lightC = hexMix(color, "#ffffff", 0.38);
+    const d = def.body.path;
+    const stack = Array.from({ length: 6 }, (_, i) => `<path d="${d}" fill="${shade}" transform="translate(0 ${(i + 1) * 0.8})"/>`).join("");
+    const s = def.eyes.scale;
+    const xs = [def.eyes.x - def.eyes.spacing / 2, def.eyes.x + def.eyes.spacing / 2];
+    const eyes = mood === "happy"
+      ? xs.map((x) => `<path d="M${x - 3.2 * s} ${def.eyes.y + 1.5 * s}Q${x} ${def.eyes.y - 4.5 * s} ${x + 3.2 * s} ${def.eyes.y + 1.5 * s}" stroke="#151515" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`).join("")
+      : xs.map((x) => `<rect class="eye" x="${x - 2.3 * s}" y="${def.eyes.y - 5.8 * s}" width="${4.6 * s}" height="${11.6 * s}" rx="${2.3 * s}" fill="#151515"/>`).join("");
+    return `<svg class="pal ${cls}" viewBox="0 0 100 100" role="img" aria-label="${label ?? def.name}"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+<g ${fluffy ? 'filter="url(#fluff)"' : ""}>${stack}<path d="${d}" fill="${color}"/><g clip-path="url(#${id})"><path d="${d}" fill="${lightC}"/><path d="${d}" fill="${color}" transform="translate(1.6 2.4)"/></g></g>
+<g class="eyes">${eyes}</g></svg>`;
+  }
+  const areaPal = { habits: ["dino", "var(--area-habits)"], study: ["book", "var(--area-study)"], work: ["mug", "var(--area-work)"] };
+  function palFor(area, opts = {}) {
+    const p = PALETTES.pals[state.mode];
+    const color = { habits: p["area.habits"], study: p["area.study"], work: p["area.work"] }[area];
+    const border = hexMix(color, "#000000", opts.onBlock ? 0.2 : state.mode === "dark" ? 0 : 0.12);
+    return pal(PALS[areaPal[area][0]], { color: border, ...opts });
+  }
+
+  function palsMac() {
+    const hours = Array.from({ length: 14 }, (_, i) => `<span class="hr" style="grid-column:${i + 1}">${String(8 + i).padStart(2, "0")}</span>`).join("");
+    const areaOf = { habits: "habits", class: "study", study: "study", work: "work", move: "habits" };
+    const blocks = DATA.timeline.map((b) => {
+      const a = areaOf[b.src];
+      const start = Math.floor(b.h - 8) + 1;
+      const span = Math.max(1, Math.round(b.d + (b.h % 1)));
+      return `<span class="blk ${b.done ? "done" : ""}" style="grid-column:${start} / span ${span};background:var(--area-${a});color:var(--area-${a}-text)">${b.short}</span>`;
+    }).join("");
+    const rings = DATA.habits.map((h) => `<figure>${ring(h.p, `var(--${h.id})`, 52, 9, { label: `${h.label} ${Math.round(h.p * 100)}%` })}<figcaption>${h.label}</figcaption></figure>`).join("");
+    const topics = DATA.exam.topics.map(([t, s]) => `<li><b>${t}</b><span>${s}</span></li>`).join("");
+    const inbox = DATA.inbox.map((x) => `<li><b>${x.title}</b><small>${x.from} · ${x.kind}</small><time>${x.when}</time></li>`).join("");
+    const cards = Array.from({ length: 11 }, (_, i) => `<i class="${i < 7 ? "on" : ""}"></i>`).join("");
+    return `<div class="mac p-mac">${tag("top:14px;right:14px")}<div class="lights"><i></i><i></i><i></i></div>
+<nav class="p-rail"><span class="word">D<i>.</i></span><a class="on" href="#">${palFor("habits", { cls: "bob" })}Today</a><a href="#">${palFor("habits")}Habits</a><a href="#">${palFor("study")}Study</a><a href="#">${palFor("work")}Work</a><a href="#">${pal(PALS.cloud, { color: "#bcaeff" })}Sleep</a></nav>
+<section class="p-main"><div class="p-head"><h1>Tuesday. Four things left.</h1><p>${DATA.day}<br>Exam in 2 days · 12-day streak</p></div>
+<div class="p-band">${hours}${blocks}<span class="now" style="left:${((10.67 - 8) / 14) * 100}%"></span></div>
+<div class="p-cols">
+<div class="p-area habits">${palFor("habits", { cls: "bob", onBlock: true })}<h2>Habits</h2><span class="meta">3 left</span><div class="p-inner"><div class="p-rings">${rings}</div></div><div class="p-quick"><button class="p-btn ink">+250 ml water</button><button class="p-btn ink">Log meal</button></div>
+<div class="p-say">${palFor("habits", { mood: "happy" })}<div class="p-bubble"><span class="ai-mark">✦ Suggested</span><b>${DATA.ai.title}</b><p>${DATA.ai.body}</p><div class="p-quick"><button class="p-btn primary">Move</button><button class="p-btn">Change</button><button class="p-btn">Skip</button></div></div></div></div>
+<div class="p-area study p-exam">${palFor("study", { cls: "working", onBlock: true })}<h2>Study</h2><span class="meta">Exam 2</span><div><div class="big">2 days<small> to Cálculo II</small></div><p>Thu 26 Nov, 08:00 · 14 of 22 cards ready</p><div class="p-cardstack">${cards}</div></div><div class="p-inner"><ul class="p-topics">${topics}</ul></div><button class="p-btn ink">Start study block</button><div class="p-inner p-later"><b>Tonight, 20:00</b><span>Flashcards: 22 due, about 25 min</span></div></div>
+<div class="p-area work">${palFor("work", { onBlock: true })}<h2>Work</h2><span class="meta">3 waiting</span><ul class="p-inbox">${inbox}</ul><button class="p-btn ink">Open review for #128</button><div class="p-inner p-later"><span class="ai-mark" style="background:color-mix(in srgb, var(--accent) 20%, transparent);color:var(--accent-text)">✦ Drafted</span><b>Reply to the migration question</b><span>Waiting for your OK before posting to GitLab</span></div></div>
+</div></section></div>`;
+  }
+
+  function palsPhone() {
+    const rings = DATA.habits.map((h) => `<figure>${ring(h.p, `var(--${h.id})`, 50, 8, { label: `${h.label} ${Math.round(h.p * 100)}%` })}<figcaption>${h.label}</figcaption></figure>`).join("");
+    return `<div class="phone p-phone"><div class="status"><span>10:40</span><span class="cam"></span><span class="icons"><i></i><i></i><i></i></span></div>
+<div class="scroll"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub">Tue 24 Nov</span>${tag("position:relative")}</div><h1>Four things left.</h1>
+<div class="p-area habits">${palFor("habits", { cls: "bob", onBlock: true })}<h2>Habits</h2><span class="meta">3 left · 12-day streak</span><div class="p-inner" style="margin-top:10px"><div class="p-rings">${rings}</div></div></div>
+<div class="p-area study p-exam">${palFor("study", { cls: "working", onBlock: true })}<h2>Study</h2><div class="big" style="font-size:44px">2 days</div><p>Cálculo II, Exam 2 · 14 of 22 cards</p></div>
+<div class="p-area work">${palFor("work", { onBlock: true })}<h2>Work</h2><span class="meta">PR #128 waits for your review</span></div>
+<div class="p-say">${palFor("habits", { mood: "happy" })}<div class="p-bubble"><span class="ai-mark">✦ Suggested</span><b>${DATA.ai.title}</b><div class="p-quick"><button class="p-btn primary">Move</button><button class="p-btn">Skip</button></div></div></div>
+</div><nav class="p-nav"><a class="on" href="#">${palFor("habits", { mood: "happy" })}Today</a><a href="#">${palFor("study")}Study</a><a href="#">${palFor("work")}Work</a><a href="#">${pal(PALS.cloud, { color: "#bcaeff" })}Sleep</a></nav><div class="gesture"></div></div>`;
+  }
+
+  const MOCKS = { "meadow-mac": meadowMac, "meadow-phone": meadowPhone, "glasshouse-mac": glassMac, "glasshouse-phone": glassPhone, "pals-mac": palsMac, "pals-phone": palsPhone };
+
+  function renderFrames() {
+    document.querySelectorAll(".frame[data-mock]").forEach((f) => {
+      const html = MOCKS[f.dataset.mock]();
+      f.innerHTML = `<div class="scaler">${html}</div>`;
+      if (!f.querySelector(".zoom-wrap")) {
+        const head = f.previousElementSibling;
+        if (head && head.classList.contains("block-head") && !head.querySelector(".zoom")) {
+          const b = document.createElement("button");
+          b.className = "zoom";
+          b.textContent = "Actual size";
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", () => {
+            const on = f.classList.toggle("full");
+            b.setAttribute("aria-pressed", String(on));
+            fit(f);
+          });
+          head.appendChild(b);
+        }
+      }
+    });
+    const pop = document.querySelector('[data-mock="glasshouse-pop"]');
+    pop.innerHTML = glassPop();
+    paintAll();
+    fitAll();
+    wireInbox();
+  }
+
+  function paintAll() {
+    document.querySelectorAll(".concept.active canvas[data-grass]").forEach(paintGrass);
+    document.querySelectorAll(".concept.active canvas[data-leaves]").forEach(paintLeaves);
+  }
+
+  function fit(f) {
+    const w = Number(f.dataset.w);
+    const h = Number(f.dataset.h);
+    const s = f.classList.contains("full") ? 1 : Math.min(1, f.clientWidth / w);
+    const sc = f.querySelector(".scaler");
+    if (!sc) return;
+    sc.style.transform = `scale(${s})`;
+    f.style.height = `${h * s}px`;
+  }
+  function fitAll() { document.querySelectorAll(".concept.active .frame[data-mock]").forEach(fit); }
+
+  function wireInbox() {
+    document.querySelectorAll(".g-inbox").forEach((box) => {
+      box.querySelectorAll("[data-v]").forEach((s) => {
+        s.addEventListener("click", () => {
+          box.dataset.view = s.dataset.v;
+          box.querySelectorAll("[data-v]").forEach((o) => o.classList.toggle("on", o === s));
+          box.classList.remove("morph");
+          void box.offsetWidth;
+          box.classList.add("morph");
+        });
+      });
+    });
+  }
+
+  const STATE_LIST = [["idle", "Idle"], ["cheer", "Cheer"], ["curious", "Curious"], ["nudge", "Nudge"], ["sleepy", "Sleepy"], ["celebrate", "DOOOONE!"]];
+  function dinoMascotPanel(el, filter) {
+    const head = el.querySelector(".block-head").outerHTML;
+    const buttons = STATE_LIST.map(([k, l], i) => `<button aria-pressed="${i === 0}" data-state="${k}">${l}</button>`).join("");
+    const areas = [["cap", "Study"], ["glasses", "Work"], ["band", "Habits"]].map(([a, l]) => `<figure>${dino({ cls: "is-idle", filter, acc: a, label: `${l} dino` }).replace("<svg", `<svg style="${dinoStyle()}"`)}<figcaption>${l}</figcaption></figure>`).join("");
+    const swatches = [["#2fae7f", "#c3f1d2", "#ffbb2c", "Forest"], ["#3b8fd1", "#cde8fb", "#ffbb2c", "Ocean"], ["#8a6fd8", "#e3dbff", "#ffcc4d", "Dusk"], ["#e07a3f", "#ffe2cc", "#2fae7f", "Ember"]].map(([b, be, sp, n], i) => `<button class="chip-btn" aria-pressed="${i === 0}" data-body="${b}" data-belly="${be}" data-spike="${sp}">${n} dino</button>`).join("");
+    el.innerHTML = `${head}<div class="stage">${dino({ cls: "is-idle", filter }).replace("<svg", `<svg style="${dinoStyle()}"`)}</div>
+<div class="states" role="group" aria-label="Mascot state">${buttons}</div>
+<div><h3 style="margin:0 0 8px">One mascot per area</h3><div class="area-row">${areas}</div></div>
+<div><h3 style="margin:0 0 8px">Dino customizer: recolor the layers</h3><div class="states" role="group" aria-label="Dino colors">${swatches}</div></div>
+<label class="hue">Try any accent color (theme generator, OKLCH)<input type="range" min="0" max="360" value="${filter === "puff" ? 160 : 130}" data-hue></label>`;
+    const stageSvg = () => el.querySelector(".stage .dino");
+    el.querySelectorAll("[data-state]").forEach((b) => b.addEventListener("click", () => {
+      const svg = stageSvg();
+      svg.setAttribute("class", `dino is-${b.dataset.state}`);
+      el.querySelectorAll("[data-state]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    }));
+    el.querySelectorAll("[data-body]").forEach((b) => b.addEventListener("click", () => {
+      const shade = hexMix(b.dataset.body, "#000000", 0.2);
+      const set = { "--dino-body": b.dataset.body, "--dino-belly": b.dataset.belly, "--dino-spike": b.dataset.spike, "--dino-shade": shade, "--dino-spot": hexMix(b.dataset.body, "#000000", 0.3) };
+      el.querySelectorAll(".dino").forEach((svg) => Object.entries(set).forEach(([k, v]) => svg.style.setProperty(k, v)));
+      el.querySelectorAll("[data-body]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    }));
+    el.querySelector("[data-hue]").addEventListener("input", (e) => {
+      const h = e.target.value;
+      const section = el.closest(".concept");
+      const dark = state.mode === "dark";
+      section.style.setProperty("--accent", dark ? `oklch(0.76 0.13 ${h})` : `oklch(0.5 0.13 ${h})`);
+      section.style.setProperty("--on-accent", dark ? `oklch(0.2 0.052 ${h})` : "#ffffff");
+      section.style.setProperty("--accent-text", dark ? `oklch(0.86 0.091 ${h})` : `oklch(0.46 0.13 ${h})`);
+    });
+  }
+
+  function palStudio(el) {
+    const head = el.querySelector(".block-head").outerHTML;
+    const shapes = Object.keys(PALS).map((k, i) => `<button class="chip-btn" aria-pressed="${i === 0}" data-shape="${k}">${PALS[k].name}</button>`).join("");
+    const colors = ["#ffcc4d", "#8ff0bf", "#aab8ff", "#ff9a8f", "#7dcdf5", "#f4f2ff"].map((c, i) => `<button class="p-swatch" style="background:${c}" aria-label="Color ${c}" aria-pressed="${i === 0}" data-color="${c}"></button>`).join("");
+    const moods = [["idle", "Idle"], ["working", "Working"], ["done", "Done"]].map(([k, l], i) => `<button class="chip-btn" aria-pressed="${i === 0}" data-mood="${k}">${l}</button>`).join("");
+    el.innerHTML = `${head}<div class="stage" data-stage></div>
+<div class="states" role="group" aria-label="Shape">${shapes}</div>
+<div class="states" role="group" aria-label="Color">${colors}</div>
+<div class="states" role="group" aria-label="State">${moods}<button class="chip-btn" aria-pressed="false" data-fluffy>Fluffy coat</button></div>
+<div><h3 style="margin:0 0 6px">The whole pal, as shared in a mascot pack</h3><pre data-json></pre></div>`;
+    const st = { shape: "dino", color: "#ffcc4d", mood: "idle", fluffy: false };
+    const draw = () => {
+      const def = PALS[st.shape];
+      el.querySelector("[data-stage]").innerHTML = pal(def, { color: st.color, mood: st.mood === "done" ? "happy" : "neutral", fluffy: st.fluffy, cls: st.mood === "idle" ? "bob" : st.mood });
+      el.querySelector("[data-json]").textContent = JSON.stringify({ ...def, body: { path: def.body.path.slice(0, 72) + "…" } }, null, 2);
+    };
+    const group = (attr, key) => el.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+      st[key] = b.dataset[attr];
+      el.querySelectorAll(`[data-${attr}]`).forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      draw();
+    }));
+    group("shape", "shape");
+    group("color", "color");
+    group("mood", "mood");
+    el.querySelector("[data-fluffy]").addEventListener("click", (e) => {
+      st.fluffy = !st.fluffy;
+      e.currentTarget.setAttribute("aria-pressed", String(st.fluffy));
+      draw();
+    });
+    draw();
+  }
+
+  function letters(word, cls = "ltr") {
+    return [...word].map((ch, i) => `<span class="${cls}${ch === "O" ? " o" : ""}" style="--i:${i}">${ch}</span>`).join("");
+  }
+
+  function moments() {
+    const m = document.querySelector('[data-moment="meadow"]');
+    const splashes = [[14, 18, 150, "var(--celebrate)", -18], [72, 14, 120, "var(--study)", 24], [84, 52, 90, "var(--celebrate)", -40], [6, 58, 80, "var(--water)", 30], [58, 6, 70, "var(--meals)", -10], [30, 50, 60, "var(--sleep)", 50], [64, 46, 54, "var(--move)", -60]].map(([x, y, s, c, r], i) => `<span class="splash" style="--i:${i};--r:${r}deg;left:${x}%;top:${y}%;width:${s}px;height:${s * 0.42}px;background:${c}"></span>`).join("");
+    m.innerHTML = `<div class="m-paint">${sceneSVG(1200, 400, 0.86, "mo", 0.08, 0.92)}<canvas data-grass data-seed="17" style="height:120px"></canvas></div>${splashes}
+${dino({ cls: "is-celebrate", filter: "dino-paint" }).replace("<svg", `<svg style="${dinoStyle()}"`)}
+<p class="say"><b>${letters("DOOOONE!")}</b><small>Day cleared. 6 of 6 blocks, 5 of 5 habits.</small></p><button class="replay">Play again</button>`;
+
+    const g = document.querySelector('[data-moment="glasshouse"]');
+    g.innerHTML = `<canvas class="g-back" data-leaves data-seed="41"></canvas><div class="panel g-glass"><span class="bloom"></span>${dino({ cls: "is-celebrate", filter: "puff" }).replace("<svg", `<svg style="${dinoStyle()}"`)}</div>
+<p class="say"><b>${letters("DOOOONE!", "ltr")}</b><small>12-day streak. Longest yet.</small></p><button class="replay">Play again</button>`;
+
+    const p = document.querySelector('[data-moment="pals"]');
+    const r = rng(5);
+    const confetti = Array.from({ length: 26 }, (_, i) => {
+      const keys = ["dino", "book", "mug", "sprout", "cloud"];
+      const colors = ["var(--area-habits)", "var(--area-study)", "var(--area-work)", "var(--celebrate)", "var(--move)"];
+      const k = keys[i % keys.length];
+      return `<span style="--i:${i}">${pal(PALS[k], { color: PALETTES.pals[state.mode][["area.habits", "area.study", "area.work"][i % 3]], mood: "happy", label: "" }).replace("<svg", `<svg style="left:${r() * 96}%;top:${r() * 30}%;--dy:${120 + r() * 160}px;--r:${(r() - 0.5) * 120}deg;--i:${i}"`)}</span>`;
+    }).join("");
+    p.innerHTML = `<div class="confetti">${confetti}</div><div class="crew">${["habits", "study", "work"].map((a, i) => palFor(a, { mood: "happy" }).replace("<svg", `<svg style="--i:${i}"`)).join("")}</div>
+<p class="say"><b>${letters("DOOOONE!")}</b><small>Everything for today is done.</small></p><button class="replay">Play again</button>`;
+
+    document.querySelectorAll(".moment").forEach((el) => {
+      const btn = el.querySelector(".replay");
+      if (reduced.matches) btn.textContent = "Reduced motion: still frame";
+      btn.addEventListener("click", () => play(el));
+    });
+  }
+  function play(el) {
+    el.classList.remove("play");
+    void el.offsetWidth;
+    el.classList.add("play");
+  }
+
+  function mascots() {
+    dinoMascotPanel(document.querySelector('[data-mascot="meadow"]'), "dino-paint");
+    dinoMascotPanel(document.querySelector('[data-mascot="glasshouse"]'), "puff");
+    palStudio(document.querySelector('[data-mascot="pals"]'));
+  }
+
+  function setTab(id, focus = false) {
+    state.tab = id;
+    document.querySelectorAll(".concept").forEach((s) => {
+      const on = s.dataset.c === id;
+      s.classList.toggle("active", on);
+      s.hidden = !on;
+    });
+    document.querySelectorAll("[role=tab]").forEach((t) => {
+      const on = t.dataset.tab === id;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    applyAll();
+    renderFrames();
+    moments();
+    paintAll();
+    const active = document.querySelector(".concept.active .moment");
+    if (active && !reduced.matches) setTimeout(() => play(active), 300);
+    if (reduced.matches) document.querySelectorAll(".moment").forEach((m) => m.classList.add("play"));
+  }
+
+  function applyAll() {
+    document.documentElement.dataset.mode = state.mode;
+    document.querySelectorAll(".concept").forEach(applyPalette);
+    document.querySelectorAll(".modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+  }
+
+  document.querySelectorAll("[role=tab]").forEach((t, i, all) => {
+    t.addEventListener("click", () => setTab(t.dataset.tab));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+      setTab(n.dataset.tab, true);
+    });
+  });
+  document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => {
+    state.mode = b.dataset.mode;
+    applyAll();
+    renderFrames();
+    moments();
+    paintAll();
+    mascots();
+  }));
+
+  document.addEventListener("pointermove", (e) => {
+    const gx = Math.max(-1, Math.min(1, (e.clientX / innerWidth) * 2 - 1));
+    const gy = Math.max(-1, Math.min(1, (e.clientY / innerHeight) * 2 - 1));
+    document.documentElement.style.setProperty("--gx", gx.toFixed(2));
+    document.documentElement.style.setProperty("--gy", gy.toFixed(2));
+  });
+
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { fitAll(); paintAll(); }, 120);
+  });
+
+  document.querySelectorAll("[data-palette]").forEach(renderPalette);
+  mascots();
+  setTab(state.tab);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitAll(); });
+})();
+</script>
+</body>
+</html>
