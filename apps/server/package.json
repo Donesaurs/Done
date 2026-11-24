@@ -6,15 +6,18 @@
     "dev": "bun --watch src/server.ts",
     "start": "bun src/server.ts",
     "typecheck": "tsc --noEmit",
-    "icons": "bun scripts/icons.ts"
+    "icons": "bun scripts/icons.ts",
+    "test": "bun test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@done/contracts": "workspace:*",
+    "@done/core": "workspace:*",
+    "@elysiajs/cors": "^1.4.3",
     "elysia": "^1.4.32",
     "playwright": "^1.65.0",
     "web-push": "^4.0.0",
-    "@done/contracts": "workspace:*",
-    "@done/core": "workspace:*",
-    "@elysiajs/cors": "^1.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",
