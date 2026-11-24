@@ -23,32 +23,55 @@ Why the LLM API is the default for pipeline steps: it supports schema-checked JS
 
 ## Tiers
 
-Tasks ask for a tier. Settings map tiers to models, so a cheaper or better model is a config change.
+Tasks ask for a tier. Settings map tiers to models (`ai.routing`), so a cheaper or better model is a config change.
 
 | Tier | Anthropic | OpenAI | Used for |
 | --- | --- | --- | --- |
-| `fast` | Claude Haiku 5.5 ($0.10 / $0.50 per 1M tokens) | GPT-6 Luna ($0.10 / $0.50) | Parsing, classification, short summaries, briefing text |
-| `smart` | Claude Sonnet 5.5 ($2 / $10) | GPT-6.1 Sol ($2 / $10) | Chat, planning, PR pre-review, research, replies |
-| `deep` | Claude Opus 5.5 ($4 / $20) | GPT-6.2 Astra ($8 / $40, reported) | Study guides and flashcards, hard planning |
+| `fast` | Claude Haiku 5.5: $0.10 in, $0.50 out, $0.01 cache read | GPT-6 Luna: $0.10 in, $0.50 out, $0.01 cached | Parsing, classification, short summaries, briefing text |
+| `smart` | Claude Sonnet 5.5: $2 in, $10 out, $0.10 cache read | GPT-6.2 Sol: $2 in, $10 out, $0.10 cached | Chat, planning, PR pre-review, replies |
+| `deep` | Claude Opus 5.5: $4 in, $20 out, $0.20 cache read | GPT-6.2 Astra: $8 in, $40 out, $0.40 cached | Study guides and flashcards, hard planning |
 
-Prices from the Anthropic API reference (cached 2026-11-03) and third-party OpenAI price trackers (November 2026); confirm on the vendors' pricing pages before budgeting.
+Prices per 1M tokens, checked on the vendors' own pages on 2026-11-24 and kept in code in `apps/server/src/ai/prices.ts`.
+
+Details that change the math:
+
+- **Cache reads are not always 10%.** On Opus 5.5 and Sonnet 5.5 a cache hit costs 0.05x the input price; on Haiku 5.5 it is 0.1x. Writing to the 5-minute cache costs 1.25x, to the 1-hour cache 2x. The minimum cacheable prefix on these models is 512 tokens; shorter prompts silently don't cache.
+- **Haiku 5.5 has a second price card.** A request whose prompt is over 100,000 tokens (cache reads included) pays $0.50 in and $2.50 out. Keep `fast` prompts under 100K.
+- **OpenAI long context.** Over 272K input tokens, GPT-6.x prices roughly double. OpenAI caching is automatic with no write premium.
+- **Batch is 50% off on both vendors.** OpenAI's Flex tier is being wound down and is not offered on GPT-6.2.
+- **Thinking is billed as output.** Opus 5.5 and Sonnet 5.5 always think (Opus cannot turn it off); `effort` is the control. Every spec sets an effort level.
+- **Tokenizer.** Claude 4.7 and later count about 30% more tokens for the same text than older Claude models. All token figures below are in the new tokenizer and assume Portuguese text.
+- **Web search** on the Claude API is $10 per 1,000 searches plus the tokens of the results.
+
+Corrections to the previous version of this page: OpenAI `smart` is GPT-6.2 Sol (GPT-6.1 Sol has the same price but an older model); GPT-6.2 Astra's $8 / $40 is now confirmed on OpenAI's page rather than "reported"; the cost model assumed a 10% cache read everywhere and doubled output for reasoning instead of modelling thinking per task.
+
+Sources: platform.claude.com/docs/en/about-claude/pricing, developers.openai.com/api/docs/pricing
 
 ## Task specs
 
+Implemented in `apps/server/src/ai/types.ts`; the four built-in specs live in `apps/server/src/ai/specs/`.
+
 ```ts
-type TaskSpec = {
-  id: "classroom.classify" | "study.guide" | "chat.turn" | ...;
-  engine: "llm" | "hermes" | "codex";
+type TaskSpec<Input, Output> = {
+  id: string;                       // "classroom.classify", "study.guide", "briefing.morning", "chat.turn"
+  version: number;                  // stored with every run, bump when the prompt changes
+  engine: "llm";                    // Hermes and Codex run through their own adapters, see architecture.md
   tier: "fast" | "smart" | "deep";
-  prompt: string;              // file in ai/prompts/, versioned in git
-  output?: ZodSchema;          // checked; one retry on failure, then reported
-  tools?: DoneToolName[];      // exact list, nothing else is callable
-  budget: { maxInputTokens: number; maxOutputTokens: number; maxCostUsd: number };
-  concurrency: "browser" | "llm" | "agent" | "codex";
-  approval: "none" | "proposal";  // proposal = the result is a card you accept
-  cacheKey?: (input) => string;   // same key, no second run
+  effort: "low" | "medium" | "high";
+  lane: "browser" | "llm" | "agent" | "codex";
+  system: string;                   // stable text, cached
+  input: ZodType<Input>;            // checked before any call
+  output: ZodType<Output>;          // sent as the structured output schema and checked again
+  render: (input) => PromptSection[];   // outside text is marked untrusted here
+  check?: (output, input) => string[];  // semantic checks, e.g. every citation points at a real page
+  budget: { maxInputTokens; maxOutputTokens; maxCostUsd };
+  approval: "none" | "proposal";
+  toProposals?: (output, input) => ProposalDraft[];
+  idempotencyKey?: (input) => string;
 };
 ```
+
+A bad output (schema or `check`) is retried once on the same model with the reasons appended; a second failure is reported, never shown as fine. A test asserts that each spec's worst case (`maxInputTokens` written to cache plus `maxOutputTokens`) costs less than its `maxCostUsd` on every routed model.
 
 ## Orchestration
 
@@ -65,8 +88,9 @@ triggers ──▶ job queue ──▶ runner ──▶ engine ──▶ result
 - **Queue:** a SQLite `jobs` table with states `queued → running → waiting_for_you → done | failed`, an idempotency key, retries with backoff for network and rate-limit errors only.
 - **Lanes** keep the 2-core VM healthy: one browser at a time, three LLM calls, one agent run, one Codex run.
 - **Usage ledger:** every call records task, engine, model, tokens in and out, cached tokens, cost, duration and outcome. The app shows month-to-date cost per task.
-- **Budget guard:** a monthly cap per provider (default $25). At 80% Done notifies you; at 100% `smart` and `deep` tasks wait and `fast` tasks keep running.
-- **Fallback:** if a provider fails or is rate-limited, the same tier on the other provider is tried once.
+- **Budget guard:** a monthly cap per provider in settings (default $25, but see the cost estimate: set $35 or route simple chat to `fast`). At 80% Done notifies you once; at 100% `smart` and `deep` calls on that provider are refused (the other provider is tried, then the job waits for you) and `fast` keeps running. Months follow your time zone.
+- **Fallback:** on a rate limit, overload, server, network, timeout or auth error, the same tier on the other provider is tried once. Bad requests and refusals are not retried elsewhere. On Opus 5.5 and Sonnet 5.5, Anthropic's server-side refusal fallback (`fallbacks: "default"`) is on, and each model that ran is billed in the ledger at its own price.
+- **Retries:** only the queue retries, with exponential backoff and jitter (30 s base, 30 min cap, `retry-after` respected) for retryable errors; the SDK's own retries are off so attempts are not multiplied.
 - **Approvals:** proposal cards in the app; Hermes approval requests (`approval.request` events) become Approve / Deny cards.
 
 ## Every task
@@ -90,27 +114,53 @@ triggers ──▶ job queue ──▶ runner ──▶ engine ──▶ result
 
 ## Cost estimate
 
-Assumptions per month: 450 chat turns, 300 capture parses, 60 briefings and wrap-ups, 90 Classroom items, 9 study guides, 180 work items, 60 PR pre-reviews, 60 replies, 60 reschedules, 9 research documents, 4 weekly reviews. Half of each prompt is a cached prefix (billed at 10%); output tokens are doubled to account for reasoning.
+Generated by `bun apps/server/scripts/cost-model.ts` from the assumptions in `apps/server/src/ai/cost-model.ts` and the price table. Change an assumption there and re-run; do not edit the numbers here by hand.
 
-| Setup | Anthropic | OpenAI |
-| --- | --- | --- |
-| Recommended tier mix | **about $21** | **about $24** |
-| Everything on `smart` | about $27 | about $27 |
-| Everything on `fast` | about $1.40 | about $1.40 |
-| Everything on `deep` | about $55 | about $109 |
+### Token assumptions, checked
 
-Where the money goes in the mix (Anthropic): chat $8.40, PR pre-review $4.40, study guides $3, research $2.90, everything else under $3 together.
+- **Chat turn with tools and today's context.** A request carries the system prompt and Done's tool definitions (about 3K tokens, plus Anthropic's 286-token tool preamble), today's events, tasks, habits and free slots (about 2.5K), recent history (about 2K) and the message. A planning turn usually takes two requests (one tool round or a schema retry), so about 15K prompt tokens per turn, most of it a cache hit or write. Output is the reply and proposal cards (about 400 visible tokens per request) plus thinking (about 800 per request at `effort: low`). The previous estimate (about $0.019 a turn) assumed one request and too little thinking; this one is about $0.04 on Sonnet 5.5.
+- **Study guide from a 30-page PDF.** Lecture slides run 150 to 400 words a page; 30 pages of mixed slides is about 9K words, about 20 to 25K tokens of extracted Portuguese text, plus the prompt: about 30K in. Sending the PDF itself instead adds page images (roughly 1.5K to 3K tokens a page, 45K to 90K for 30 pages); send extracted text and attach page images only for pages that are mostly figures. Output: a guide of 4 to 8 sections plus 20 to 30 cards is about 8K tokens, plus about 6K of thinking at `effort: medium`. About $0.40 on Opus 5.5, $0.20 in Batch; 20% added for retries.
+- **Classification, briefing and inbox lines** stay under a tenth of a cent each on Haiku 5.5. They are not where the money goes.
 
-Not included: code drafts. Run through the API, an agentic coding task is roughly $1 to $3 each, so ten a month is $10 to $30. Keeping code drafts on the ChatGPT subscription avoids that.
+| Task | Per month | Tier | Requests | Prompt tokens per run | Output tokens per run | Anthropic per run | Anthropic per month | OpenAI per month |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chat turn | 450 | `smart` | 2 | 15,200 | 2,400 | $0.04 | $18.33 | $17.62 |
+| Quick capture parse | 300 | `fast` | 1 | 1,500 | 350 | $0.0003 | $0.10 | $0.10 |
+| Briefing and wrap-up text | 60 | `fast` | 1 | 3,000 | 600 | $0.0006 | $0.04 | $0.04 |
+| Wrap-up reschedule | 60 | `smart` | 1 | 5,000 | 1,000 | $0.02 | $1.26 | $1.26 |
+| Classroom classify | 90 | `fast` | 1 | 2,500 | 550 | $0.0005 | $0.05 | $0.05 |
+| Study guide | 9 | `deep` | 1 | 30,000 | 14,000 | $0.40 | $4.32 | $8.64 |
+| Study schedule | 9 | `smart` | 1 | 6,000 | 1,500 | $0.03 | $0.26 | $0.26 |
+| Work inbox line | 180 | `fast` | 1 | 1,500 | 250 | $0.0003 | $0.05 | $0.05 |
+| PR pre-review | 60 | `smart` | 1 | 12,000 | 4,200 | $0.07 | $4.16 | $4.16 |
+| Draft reply | 60 | `smart` | 1 | 4,000 | 1,200 | $0.02 | $1.20 | $1.20 |
+| Research document (format step) | 9 | `smart` | 1 | 10,000 | 4,000 | $0.06 | $0.57 | $0.57 |
+| Weekly review | 4 | `smart` | 1 | 15,000 | 3,500 | $0.07 | $0.26 | $0.26 |
 
-Ways to cut it: batch non-urgent work at 50% off (study guides, weekly review), move chat to `fast` for simple turns, drop PR pre-review to on demand.
+| Scenario | Anthropic | OpenAI |
+| --- | ---: | ---: |
+| Recommended tier mix | $30.59 | $34.20 |
+| Mix, study guides and weekly review in Batch | $28.30 | $29.75 |
+| Mix, half of chat turns routed to fast | $21.89 | $25.84 |
+| Everything on smart | $32.88 | $32.17 |
+| Everything on fast | $1.67 | $1.63 |
+| Everything on deep | $65.76 | $128.69 |
+
+What this says:
+
+1. **Chat is 60% of the bill.** Everything else on the recommended mix totals about $12.
+2. **The $25 default cap is too low for the planned usage** if all chat runs on `smart`. Either route simple turns (logging, questions about today) to `fast` with a code rule, which brings the mix to about $22, or set the cap to $35. Recommended: do both, and look at the ledger after two weeks of real use; the chat assumptions are the least certain numbers here.
+3. **`deep` on OpenAI costs twice Anthropic's** (Astra is $8 / $40 against Opus 5.5's $4 / $20).
+4. **Batch** saves little here because the batchable tasks are small; worth it for study guides only when the exam is days away.
+
+Not included: Hermes research runs (on the ChatGPT subscription; through an API they would be about $0.30 to $0.60 each on Sonnet 5.5 with ten searches), code drafts (Codex on the subscription; through the API, roughly $1 to $3 each), and Groq speech fallback.
 
 ## Subscription or API key
 
 | Option | Monthly | Notes |
 | --- | --- | --- |
 | ChatGPT Pro, everything through Hermes and Codex | $100 | Includes Codex for building and a dot; no structured output for pipeline steps through Hermes |
-| ChatGPT Plus + API key for Done | $20 + about $20 | Codex on Plus for code drafts; Done's pipeline on the API |
-| API key only | about $20 to $50 | No subscription; code drafts billed per token |
+| ChatGPT Plus + API key for Done | $20 + about $22 to $31 | Codex on Plus for code drafts; Done's pipeline on the API |
+| API key only | about $22 to $50 | No subscription; code drafts billed per token |
 
-Recommended while building: ChatGPT Pro (or Claude Max) for building the app, plus an API key with a $25 cap for Done's runtime. After the build: Plus plus the API key, about $40 a month.
+Recommended while building: ChatGPT Pro (or Claude Max) for building the app, plus an API key with a $35 cap (or $25 with simple chat on `fast`) for Done's runtime. After the build: Plus plus the API key, about $45 to $55 a month. Subscription prices on this page were not re-checked on 2026-11-24.
