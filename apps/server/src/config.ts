@@ -19,7 +19,9 @@ export const config = {
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
-  agentTimeoutMs: Number(process.env.DONE_AGENT_TIMEOUT_MS ?? 20 * 60 * 1000),
+  askEngine: process.env.DONE_ASK_ENGINE ?? "codex",
+  codexBin: process.env.DONE_CODEX_BIN ?? "codex",
+  codexModel: process.env.DONE_CODEX_MODEL ?? "",
 };
 
 for (const dir of [config.dataDir, config.profileDir, config.shotsDir, config.workDir]) {
