@@ -35,7 +35,7 @@ Mac panel (Tauri) ── Tailscale ──► Done server on the VM ──► cod
 
 - The server keeps one Codex process running and starts a short-lived conversation per question, with Done's own short instructions instead of Codex's coding instructions.
 - Translate, Word, Say it and Fix ask Codex for a fixed JSON shape; the panel draws the cards while the JSON arrives.
-- The VM has the server at `http://adt-dev:4310`, reachable only on the tailnet, protected by a token.
+- The VM serves it at `http://your-vm:4310` (your VM's Tailscale name), reachable only on the tailnet, protected by a token.
 
 ## Run it on the Mac
 
@@ -50,8 +50,8 @@ Needs Rust (`curl https://sh.rustup.rs -sSf | sh`), the Xcode command line tools
    ```
 
 2. Done has no Dock icon; look for the dino in the menu bar. Choose **Open Done**, press `,` for Settings, and enter:
-   - Server address: `http://adt-dev:4310`
-   - Access token: the `DONE_TOKEN` value from `/home/done/.config/done/env` on the VM (`ssh ubuntu@adt-dev sudo cat /home/done/.config/done/env`)
+   - Server address: `http://your-vm:4310`
+   - Access token: the `DONE_TOKEN` value from `/home/done/.config/done/env` on the VM (`ssh ubuntu@your-vm sudo cat /home/done/.config/done/env`)
 3. Press ⌥Space.
 4. The first ⌥⇧Space or Replace asks for permission to control your computer: allow Done (or the Terminal running `bun run dev`) in System Settings → Privacy & Security → Accessibility, and allow it to control System Events when asked.
 
@@ -65,8 +65,8 @@ From a checkout on a machine on the tailnet:
 rsync -az --rsync-path="sudo -n rsync" --chown=done:done \
   --exclude node_modules --exclude .git --exclude .context --exclude apps/mobile \
   --exclude apps/desktop/src-tauri/target --exclude dist --exclude design --exclude .claude \
-  ./ ubuntu@adt-dev:/home/done/done/
-ssh ubuntu@adt-dev 'sudo -n -u done -H bash -lc "cd ~/done && ~/.bun/bin/bun install --filter @done/server && XDG_RUNTIME_DIR=/run/user/\$(id -u) systemctl --user restart done.service"'
+  ./ ubuntu@your-vm:/home/done/done/
+ssh ubuntu@your-vm 'sudo -n -u done -H bash -lc "cd ~/done && ~/.bun/bin/bun install --filter @done/server && XDG_RUNTIME_DIR=/run/user/\$(id -u) systemctl --user restart done.service"'
 ```
 
 ## What to watch during the week
