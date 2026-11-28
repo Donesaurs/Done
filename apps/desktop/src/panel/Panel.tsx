@@ -1,7 +1,7 @@
-import { createClient } from "@done/api-client";
 import type { AskEvent, AskMetrics, AskMode, AskResult, FixTone, HistoryItem } from "@done/contracts";
 import { detectMode } from "@done/core";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { doneClient } from "../http.ts";
 import mascot from "../mascot.png";
 import { loadSettings } from "../settings.ts";
 import { applyTheme, useResolvedMode } from "../theme.ts";
@@ -43,7 +43,7 @@ function tokens(n: number) {
 export function Panel() {
   const [settings, setSettings] = useState(loadSettings);
   const mode = useResolvedMode(settings.mode);
-  const client = useMemo(() => createClient({ baseUrl: settings.baseUrl, token: settings.token }), [settings.baseUrl, settings.token]);
+  const client = useMemo(() => doneClient(settings.baseUrl, settings.token), [settings.baseUrl, settings.token]);
   const [input, setInput] = useState("");
   const [selection, setSelection] = useState<Selection>(null);
   const [override, setOverride] = useState<AskMode | null>(null);

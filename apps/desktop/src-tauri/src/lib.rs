@@ -4,16 +4,25 @@ use std::sync::Mutex;
 
 use serde::Serialize;
 use tauri::{
+    image::Image,
     menu::{Menu, MenuItem, PredefinedMenuItem},
     tray::TrayIconBuilder,
     AppHandle, Emitter, Manager, State, WindowEvent, Wry,
 };
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
-#[derive(Default)]
 struct PanelState {
     previous_app: Mutex<Option<String>>,
     tray_status: Mutex<Option<MenuItem<Wry>>>,
+    tray_items: Mutex<Option<(MenuItem<Wry>, MenuItem<Wry>)>>,
+    shortcuts: Mutex<(Shortcut, Shortcut)>,
+}
+
+const DEFAULT_ASK: &str = "Alt+Space";
+const DEFAULT_FIX: &str = "Alt+Shift+Space";
+
+fn parse_shortcut(value: &str) -> Result<Shortcut, String> {
+    value.parse::<Shortcut>().map_err(|_| format!("“{value}” is not a shortcut Done understands"))
 }
 
 #[derive(Clone, Serialize)]
@@ -73,6 +82,11 @@ fn hide_panel(app: AppHandle) {
 }
 
 #[tauri::command]
+fn show_panel(app: AppHandle) {
+    open_panel(&app, false);
+}
+
+#[tauri::command]
 fn open_main(app: AppHandle) {
     hide_panel(app.clone());
     show_main(&app);
@@ -91,6 +105,37 @@ fn replace_selection(app: AppHandle, state: State<'_, PanelState>, text: String)
 }
 
 #[tauri::command]
+fn set_panel_shortcuts(app: AppHandle, state: State<'_, PanelState>, ask: String, fix: String) -> Result<(), String> {
+    let new_ask = parse_shortcut(&ask)?;
+    let new_fix = parse_shortcut(&fix)?;
+    if new_ask == new_fix {
+        return Err("The two shortcuts must be different".into());
+    }
+    let mut current = state.shortcuts.lock().map_err(|_| "Shortcut state is unavailable".to_string())?;
+    if current.0 == new_ask && current.1 == new_fix {
+        return Ok(());
+    }
+    let shortcuts = app.global_shortcut();
+    let _ = shortcuts.unregister(current.0);
+    let _ = shortcuts.unregister(current.1);
+    let registered = shortcuts.register(new_ask).and_then(|_| shortcuts.register(new_fix));
+    if let Err(error) = registered {
+        let _ = shortcuts.unregister(new_ask);
+        let _ = shortcuts.register(current.0);
+        let _ = shortcuts.register(current.1);
+        return Err(format!("macOS refused that shortcut, it may be taken by another app ({error})"));
+    }
+    *current = (new_ask, new_fix);
+    if let Ok(items) = state.tray_items.lock() {
+        if let Some((ask_item, fix_item)) = items.as_ref() {
+            let _ = ask_item.set_accelerator(Some(ask.as_str()));
+            let _ = fix_item.set_accelerator(Some(fix.as_str()));
+        }
+    }
+    Ok(())
+}
+
+#[tauri::command]
 fn set_tray_status(state: State<'_, PanelState>, text: String) {
     if let Ok(slot) = state.tray_status.lock() {
         if let Some(item) = slot.as_ref() {
@@ -104,23 +149,35 @@ pub fn run() {
     let fix = Shortcut::new(Some(Modifiers::ALT | Modifiers::SHIFT), Code::Space);
 
     let app = tauri::Builder::default()
-        .manage(PanelState::default())
+        .manage(PanelState {
+            previous_app: Mutex::new(None),
+            tray_status: Mutex::new(None),
+            tray_items: Mutex::new(None),
+            shortcuts: Mutex::new((ask, fix)),
+        })
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(move |app, shortcut, event| {
+                .with_handler(|app, shortcut, event| {
                     if event.state() != ShortcutState::Pressed {
                         return;
                     }
-                    if shortcut == &ask {
+                    let Some(state) = app.try_state::<PanelState>() else {
+                        return;
+                    };
+                    let Ok(current) = state.shortcuts.lock().map(|s| *s) else {
+                        return;
+                    };
+                    if shortcut == &current.0 {
                         open_panel(app, false);
-                    } else if shortcut == &fix {
+                    } else if shortcut == &current.1 {
                         open_panel(app, true);
                     }
                 })
                 .build(),
         )
         .plugin(tauri_plugin_notification::init())
-        .invoke_handler(tauri::generate_handler![hide_panel, open_main, copy_text, replace_selection, set_tray_status])
+        .plugin(tauri_plugin_http::init())
+        .invoke_handler(tauri::generate_handler![show_panel, hide_panel, open_main, copy_text, replace_selection, set_tray_status, set_panel_shortcuts])
         .setup(move |app| {
             #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
@@ -129,8 +186,8 @@ pub fn run() {
             app.global_shortcut().register(fix)?;
 
             let status = MenuItem::with_id(app, "status", "Connecting to Done…", false, None::<&str>)?;
-            let ask_item = MenuItem::with_id(app, "ask", "Ask Done…", true, Some("Alt+Space"))?;
-            let fix_item = MenuItem::with_id(app, "fix", "Fix selected text", true, Some("Alt+Shift+Space"))?;
+            let ask_item = MenuItem::with_id(app, "ask", "Ask Done…", true, Some(DEFAULT_ASK))?;
+            let fix_item = MenuItem::with_id(app, "fix", "Fix selected text", true, Some(DEFAULT_FIX))?;
             let log_water = MenuItem::with_id(app, "log-water", "Log 250 ml water", true, None::<&str>)?;
             let open = MenuItem::with_id(app, "open", "Open Done", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit Done", true, Some("CmdOrCtrl+Q"))?;
@@ -151,9 +208,12 @@ pub fn run() {
             if let Ok(mut slot) = app.state::<PanelState>().tray_status.lock() {
                 *slot = Some(status.clone());
             }
+            if let Ok(mut slot) = app.state::<PanelState>().tray_items.lock() {
+                *slot = Some((ask_item.clone(), fix_item.clone()));
+            }
             TrayIconBuilder::with_id("main")
-                .icon(app.default_window_icon().cloned().expect("app icon is bundled"))
-                .icon_as_template(false)
+                .icon(Image::from_bytes(include_bytes!("../icons/tray@2x.png"))?)
+                .icon_as_template(true)
                 .tooltip("Done.")
                 .menu(&menu)
                 .show_menu_on_left_click(true)

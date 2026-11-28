@@ -19,6 +19,23 @@
     "core:window:allow-hide",
     "core:window:allow-set-size",
     "core:window:allow-is-visible",
-    "core:event:default"
+    "core:event:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "http://*:*"
+        },
+        {
+          "url": "http://*"
+        },
+        {
+          "url": "https://*:*"
+        },
+        {
+          "url": "https://*"
+        }
+      ]
+    }
   ]
 }

@@ -202,3 +202,34 @@ export function HistoryList({ items, active, onPick }: { items: HistoryItem[]; a
     </ul>
   );
 }
+
+export function ResultView({ result, onCopy }: { result: import("@done/contracts").AskResult; onCopy: (text: string) => void }) {
+  switch (result.mode) {
+    case "ask":
+      return <AskView text={result.text} streaming={false} />;
+    case "translate":
+      return (
+        <div className="structured">
+          <TranslateView data={result.data} onCopy={onCopy} />
+        </div>
+      );
+    case "word":
+      return (
+        <div className="structured">
+          <WordView data={result.data} />
+        </div>
+      );
+    case "say":
+      return (
+        <div className="structured">
+          <SayView data={result.data} />
+        </div>
+      );
+    case "fix":
+      return (
+        <div className="structured">
+          <FixView data={result.data} />
+        </div>
+      );
+  }
+}

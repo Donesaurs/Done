@@ -1,6 +1,6 @@
 import { AskEvent, AskStats, HistoryItem, LogHabitResult, TodayHabits, type AskRequest, type LogHabitInput } from "@done/contracts";
 
-export type ClientConfig = { baseUrl: string; token?: string; timeZone?: string };
+export type ClientConfig = { baseUrl: string; token?: string; timeZone?: string; fetch?: typeof fetch };
 
 export class DoneApiError extends Error {
   constructor(
@@ -14,6 +14,7 @@ export class DoneApiError extends Error {
 export function createClient(config: ClientConfig) {
   const base = config.baseUrl.replace(/\/$/, "");
   const timeZone = config.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const doFetch = config.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init));
 
   function headersFor(init: RequestInit) {
     const headers: Record<string, string> = { "x-time-zone": timeZone };
@@ -23,14 +24,14 @@ export function createClient(config: ClientConfig) {
   }
 
   async function call(path: string, init: RequestInit = {}) {
-    const res = await fetch(`${base}${path}`, { ...init, headers: headersFor(init) });
+    const res = await doFetch(`${base}${path}`, { ...init, headers: headersFor(init) });
     if (!res.ok) throw new DoneApiError((await res.text()) || res.statusText, res.status);
     return res.json();
   }
 
   async function ask(req: AskRequest, onEvent: (event: AskEvent) => void, signal?: AbortSignal) {
     const init: RequestInit = { method: "POST", body: JSON.stringify(req), signal };
-    const res = await fetch(`${base}/api/ask`, { ...init, headers: headersFor(init) });
+    const res = await doFetch(`${base}/api/ask`, { ...init, headers: headersFor(init) });
     if (!res.ok || !res.body) throw new DoneApiError((await res.text()) || res.statusText, res.status);
     const reader = res.body.getReader();
     const decoder = new TextDecoder();

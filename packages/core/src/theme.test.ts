@@ -38,3 +38,10 @@ test("mascot falls back to available states", () => {
   expect(resolveMascotState(["idle", "cheer"], "celebrate")).toBe("cheer");
   expect(resolveMascotState(["idle"], "nudge")).toBe("idle");
 });
+
+import { meadow } from "./meadow.ts";
+
+test("meadow meets AA in both modes", () => {
+  expect(failingPairs(meadow.dark)).toEqual([]);
+  expect(failingPairs(meadow.light)).toEqual([]);
+});
