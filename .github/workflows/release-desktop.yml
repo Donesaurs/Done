@@ -1,0 +1,57 @@
+name: Release Mac app
+
+on:
+  push:
+    tags: ["desktop-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release, for example desktop-v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - run: bun install
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tauriScript: bun run tauri
+          args: --target universal-apple-darwin
+          tagName: ${{ github.event.inputs.tag || github.ref_name }}
+          releaseName: "Done for Mac ${{ github.event.inputs.tag || github.ref_name }}"
+          releaseBody: |
+            Done's menu bar app with the Ask panel (proof of concept).
+
+            **Install**
+            1. Download the `.dmg` below and drag Done to Applications.
+            2. The app is not signed yet, so macOS blocks the first launch. Run once in Terminal:
+               `xattr -dr com.apple.quarantine /Applications/Done.app`
+               then open Done normally.
+            3. Look for the dino in the menu bar → Open Done → Settings (`,`): enter your server address and access token.
+            4. Press ⌥Space. The first ⌥⇧Space or Replace asks for Accessibility permission.
+
+            Setup and the test plan: `docs/ask-poc.md`.
+          releaseDraft: false
+          prerelease: true
