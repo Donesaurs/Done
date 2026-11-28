@@ -1,16 +1,16 @@
 import { listen } from "@tauri-apps/api/event";
-import { register, unregisterAll } from "@tauri-apps/plugin-global-shortcut";
+import { register, unregister } from "@tauri-apps/plugin-global-shortcut";
 import { isPermissionGranted, requestPermission, sendNotification } from "@tauri-apps/plugin-notification";
 
 export const isDesktopApp = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 export async function bindHotkey(accelerator: string, onPress: () => void) {
   if (!isDesktopApp) return () => {};
-  await unregisterAll();
+  await unregister(accelerator).catch(() => undefined);
   await register(accelerator, (event) => {
     if (event.state === "Pressed") onPress();
   });
-  return () => void unregisterAll();
+  return () => void unregister(accelerator).catch(() => undefined);
 }
 
 export async function onTrayLogWater(handler: () => void) {
